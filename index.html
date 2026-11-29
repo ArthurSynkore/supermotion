@@ -58,8 +58,9 @@ h2{font-size:clamp(34px,5vw,60px)}
 .lead{margin:28px auto 0;max-width:36em;color:var(--mute);text-wrap:balance}
 
 .lib{margin:56px 0 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.track{display:flex;gap:clamp(14px,2vw,24px);width:max-content;animation:defile var(--dur,60s) linear infinite}
-.lib:hover .track,.lib:focus-within .track{animation-play-state:paused}
+.track{display:flex;margin-bottom:clamp(14px,2vw,24px);gap:clamp(14px,2vw,24px);width:max-content;animation:defile var(--dur,60s) linear infinite}
+.track.rev{animation-direction:reverse}
+.track:hover,.track:focus-within{animation-play-state:paused}
 @keyframes defile{to{transform:translateX(calc(-50% - clamp(14px,2vw,24px)/2))}}
 .item{width:clamp(280px,34vw,460px);flex:none;text-align:left}
 .item .frame{border-radius:14px;box-shadow:none;cursor:pointer}
@@ -129,7 +130,7 @@ footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:2
   <div class="c">
     <h2>Déjà produites.</h2>
   </div>
-  <div class="lib" id="lib"><div class="track" id="track"></div></div>
+  <div class="lib" id="lib"><div class="track" id="track"></div><div class="track rev" id="track2"></div></div>
   <p class="note c">Réalisées par RYMEMBER à partir des sites publics de ces marques, à titre de démonstration. Non commandées par elles.</p>
 </section>
 
@@ -159,23 +160,26 @@ const LIB=[
 ['Notion','Espace de travail','notion'],['Insyder','Créateurs de contenu','insyder'],['Shopify','E-commerce, voix off','shopify'],
 ['NordVPN','Cybersécurité, voix off','nordvpn'],['Airtable','Bases de données','airtable'],['Nomadia','Tournées terrain, voix off','nomadia'],
 ['Nelved','Création de sites, voix off','nelved']];
-const track=document.getElementById('track');
+const tracks=[document.getElementById('track'),document.getElementById('track2')];
 const card=([n,t,f],dup)=>'<div class="item"'+(dup?' aria-hidden="true"':'')+'><div class="frame" data-f="'+f+'" data-n="'+n+'" role="button" tabindex="'+(dup?-1:0)+'" aria-label="Regarder la vidéo '+n+'"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video></div><div class="meta"><b>'+n+'</b><span>'+t+' · 30 s</span></div></div>';
-// la liste est doublée pour que le défilement boucle sans couture
-let row=LIB.map(x=>card(x,0)).join('');let fill=LIB.map(x=>card(x,1)).join('');
-while(LIB.length<6&&fill.length<row.length*2)fill+=LIB.map(x=>card(x,1)).join('');
-track.innerHTML=LIB.length<6?row+fill+row+fill:row+fill;
-track.style.setProperty('--dur',(track.children.length*7.5)+'s');
+// deux rangées : une vidéo sur deux en haut, l'autre en bas ; chaque rangée est doublée pour boucler sans couture
+[LIB.filter((_,i)=>i%2==0),LIB.filter((_,i)=>i%2==1)].forEach((list,k)=>{
+  let half=list.map(x=>card(x,0)).join('');
+  while(half.split('class="item"').length-1<6)half+=list.map(x=>card(x,1)).join('');
+  tracks[k].innerHTML=half+half.replace(/tabindex="0"/g,'tabindex="-1"').replace(/<div class="item">/g,'<div class="item" aria-hidden="true">');
+  tracks[k].style.setProperty('--dur',(tracks[k].children.length*7.5+k*6)+'s');
+});
+const lib=document.getElementById('lib');
 const hero=document.getElementById('hero');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // les vignettes jouent en silence seulement quand elles sont visibles
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
-track.querySelectorAll('video').forEach(v=>io.observe(v));
+lib.querySelectorAll('video').forEach(v=>io.observe(v));
 const modal=document.getElementById('modal'),mv=document.getElementById('mv');
 function open(fr){const f=fr.dataset.f;mv.src='v/'+f+'.mp4';mv.poster='v/'+f+'.jpg';modal.classList.add('open');hero.muted=true;snd.textContent='Activer le son';mv.currentTime=0;mv.play().catch(()=>{});document.getElementById('mclose').focus()}
 function close(){mv.pause();mv.removeAttribute('src');mv.load();modal.classList.remove('open')}
-track.addEventListener('click',e=>{const fr=e.target.closest('.frame');if(fr)open(fr)});
-track.addEventListener('keydown',e=>{const fr=e.target.closest('.frame');if(fr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(fr)}});
+lib.addEventListener('click',e=>{const fr=e.target.closest('.frame');if(fr)open(fr)});
+lib.addEventListener('keydown',e=>{const fr=e.target.closest('.frame');if(fr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(fr)}});
 document.getElementById('mclose').addEventListener('click',close);
 modal.addEventListener('click',e=>{if(e.target===modal)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
