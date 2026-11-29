@@ -3,569 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUPERMOTION — pubs motion design</title>
-<meta name="description" content="Collez l'URL de votre app ou de votre SaaS. SUPERMOTION écrit le script, anime votre produit et livre toutes les versions : horizontale, verticale, carrée, en français et en anglais.">
+<title>SUPERMOTION — Rendez vos idées visibles</title>
+<meta name="description" content="Collez l'URL de votre app ou de votre SaaS. SUPERMOTION en fait une bibliothèque de vidéos professionnelles, et continue d'en produire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: Swiss kinetic poster, confident, few words, precise.
-IDEA: a motion-design timeline / mixing desk — the site is the studio itself.
-PICTURE: a live player rendering an ad in code, steered by real controls, with its timeline.
-COLOUR and TYPE: white, black, signal red #e4002b, one grey; Archivo expanded 800 + Archivo.
-LAYOUT: strict left edge, thick top rules, studio first, then the 18-version matrix, offer, FAQ.
+VOICE: calm, confident, very few words.
+IDEA: a gallery wall — white space, one message, the films do the talking.
+PICTURE: a real film playing under the hero, then the library.
+COLOUR and TYPE: white, ink, one soft grey; Geist only.
+LAYOUT: one centred column, generous air, nothing competing.
 */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#000,#f3f3f3);--grey:light-dark(#eeeeee,#1b1b1b);--mute:light-dark(#5c5c5c,#a2a2a2);--line:light-dark(#000,#f3f3f3);--red:#e4002b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--soft:#f4f4f2;--line:#e7e7e4}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;font-variation-settings:'wdth' 100;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
-.x{font-variation-settings:'wdth' 118;font-weight:800;letter-spacing:-.01em}
-h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(36px,5vw,64px)}
-h2{font-size:clamp(30px,4vw,50px)}
-h3{font-size:20px}
+h1,h2{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 p{margin:0}
-.lead{font-size:clamp(17px,1.5vw,19px);max-width:62ch;color:var(--mute)}
-.rule{border-top:6px solid var(--line);padding-top:18px}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;cursor:pointer;border-radius:999px;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.c{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px);text-align:center}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
-nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:19px}
-.kf{width:13px;height:13px;background:var(--red);transform:rotate(45deg);flex:none}
-nav .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
-nav .links a{text-decoration:none;font-weight:600;font-size:15px}
-nav .links a:hover{color:var(--red)}
-@media(max-width:760px){nav .links{display:none}nav .wrap{flex-wrap:nowrap;gap:12px}nav .btn{margin-left:auto;min-height:44px;padding:0 16px;font-size:14px}.logo{font-size:16px}}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1240px;margin:0 auto;padding:22px max(5vw,20px)}
+.logo{font-weight:600;letter-spacing:.02em;font-size:15px;text-decoration:none}
+.navlink{font-size:15px;text-decoration:none;color:var(--mute)}
+.navlink:hover{color:var(--ink)}
 
-/* hero */
-.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:28px}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
-.urlform{display:flex;gap:8px;margin-top:26px;padding:6px;border:2px solid var(--ink);border-radius:999px;max-width:560px}
-.urlform input{flex:1;border:0;background:transparent;padding:0 16px;font-size:16px;min-height:44px}
-.urlform input:focus{outline:none}
-.urlform:focus-within{outline:3px solid var(--red);outline-offset:3px}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
-@media(max-width:860px){.hero-top{grid-template-columns:1fr}}
-@media(max-width:520px){.urlform{flex-direction:column;border-radius:20px}.urlform input{min-height:48px}}
+.hero{padding-top:clamp(56px,11vh,120px)}
+h1{font-size:clamp(44px,8vw,104px)}
+.sub{margin:26px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--mute);text-wrap:balance}
+form{margin:38px auto 0;max-width:540px;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18);transition:box-shadow .2s,border-color .2s}
+form:focus-within{border-color:#cfcfcb;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -14px rgba(0,0,0,.24)}
+form input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:0 18px;min-height:48px;color:var(--ink)}
+form input:focus{outline:none}
+form input::placeholder{color:#a3a3a0}
+.btn{border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#000}
+.msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--mute)}
 
-/* studio */
-.studio{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;border:2px solid var(--ink);margin-top:36px;background:var(--bg)}
-.viewer{background:var(--grey);display:flex;flex-direction:column}
-.canvas{--h:clamp(260px,34vw,470px);height:var(--h);display:grid;place-items:center;padding:18px;position:relative}
-.player{aspect-ratio:var(--ar,16/9);width:min(100%,calc((var(--h) - 36px) * var(--arn,1.7778)));background:#fff;position:relative;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.stage{position:absolute;inset:0;container-type:size;color:#000;font-family:Archivo,sans-serif;overflow:hidden}
-.stage *{position:absolute}
-.s-grid{inset:0;background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px);background-size:8cqmin 8cqmin}
-.s-brand{left:5cqmin;top:4.5cqmin;display:flex;align-items:center;gap:1.6cqmin;font-weight:800;font-size:3.6cqmin;font-variation-settings:'wdth' 118}
-.s-brand *{position:static}.s-brand i{display:block;width:3cqmin;height:3cqmin;background:#e4002b;border-radius:50%}
-.s-hook{left:6cqw;right:6cqw;top:50%;transform:translateY(-50%);font-weight:800;font-variation-settings:'wdth' 120;font-size:10.5cqmin;line-height:1;letter-spacing:-.02em}
-.s-hook span{position:relative;display:inline-block;margin-right:.22em;will-change:transform}
-.s-card{width:80cqmin;left:50%;top:50%;background:#fff;border:.5cqmin solid #000;padding:3.4cqmin;font-size:3.1cqmin;box-shadow:2cqmin 2cqmin 0 #000}
-.s-card *{position:relative}
-.s-card .t{font-weight:800;font-size:4.2cqmin;margin-bottom:2cqmin;display:flex;justify-content:space-between}
-.s-card .l{display:flex;justify-content:space-between;border-top:.3cqmin solid #000;padding:1.4cqmin 0}
-.s-card .tot{display:flex;justify-content:space-between;font-weight:800;font-size:4.4cqmin;border-top:.8cqmin solid #000;padding-top:1.6cqmin}
-.s-stamp{position:absolute!important;right:3cqmin;bottom:-4cqmin;background:#e4002b;color:#fff;font-weight:800;padding:1cqmin 2.6cqmin;font-size:4.6cqmin;font-variation-settings:'wdth' 118}
-.s-feat{left:0;right:0;top:50%;text-align:center;font-weight:900;font-variation-settings:'wdth' 125;font-size:15cqmin;line-height:1;letter-spacing:-.03em}
-.s-wipe{inset:0;background:#e4002b}
-.s-cta{left:6cqw;right:6cqw;top:50%;color:#fff;font-weight:800;font-variation-settings:'wdth' 118;font-size:8.6cqmin;line-height:1.02}
-.s-cta b{position:relative;display:inline-block;margin-top:3cqmin;font-size:3.6cqmin;background:#fff;color:#e4002b;padding:1.2cqmin 3cqmin;border-radius:99px}
-.s-sub{left:50%;bottom:5cqmin;transform:translateX(-50%);width:max-content;max-width:86cqw;text-align:center;font-weight:700;font-size:3.5cqmin;line-height:1.25;background:#000;color:#fff;padding:1cqmin 2.4cqmin}
-.s-sub span{position:relative}
-.s-sub .on{color:#ffd400}
-.s-busy{inset:0;background:#000;color:#fff;display:none;place-content:center;text-align:center;font-weight:700;font-size:4.4cqmin;gap:2cqmin}
-.s-busy *{position:relative}
-.s-busy.show{display:grid}
-.s-busy .bar{width:50cqmin;height:1.2cqmin;background:#333;margin:0 auto}
-.s-busy .bar i{position:absolute;left:0;top:0;bottom:0;background:#e4002b;width:0}
+.reel{margin:clamp(56px,9vh,96px) auto 0;max-width:1120px;padding:0 max(5vw,20px)}
+.frame{position:relative;border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:16/9;box-shadow:0 40px 80px -40px rgba(0,0,0,.35)}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.sound{position:absolute;right:16px;bottom:16px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:0 16px;min-height:40px;cursor:pointer;backdrop-filter:blur(6px)}
 
-.transport{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:2px solid var(--ink);background:var(--bg)}
-.play{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center;flex:none}
-.play svg{width:16px;height:16px;fill:currentColor}
-.time{font-variant-numeric:tabular-nums;font-size:14px;font-weight:600;white-space:nowrap;width:86px}
-.tl{position:relative;flex:1;height:44px;cursor:pointer;display:flex;gap:3px;align-items:stretch}
-.tl .blk{flex:var(--w);background:var(--grey);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-size:12px;font-weight:600;padding:4px 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:flex;align-items:flex-end}
-.tl .blk.on{background:var(--ink);color:var(--bg)}
-.tl .ph{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red);left:0;pointer-events:none}
-.tl .ph::before{content:"";position:absolute;top:0;left:-6px;width:14px;height:14px;background:var(--red);transform:rotate(45deg) translate(-2px,-6px)}
+section{padding:clamp(96px,16vh,168px) 0 0}
+h2{font-size:clamp(34px,5vw,60px)}
+.flow{margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap}
+.flow span{font-size:clamp(18px,2vw,22px);font-weight:500}
+.flow i{display:block;width:clamp(28px,6vw,72px);height:1px;background:var(--ink);position:relative}
+.flow i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
+.flow span:last-child{padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff}
+.lead{margin:28px auto 0;max-width:36em;color:var(--mute);text-wrap:balance}
 
-.panel{border-left:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:20px}
-.ctl label,.ctl .lab{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:8px}
-.ctl .val{color:var(--red);font-weight:700}
-input[type=range]{width:100%;accent-color:var(--red);height:28px;margin:0}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
-.seg button{min-height:40px;border:0;background:transparent;cursor:pointer;font-weight:600;font-size:14px;padding:0 6px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.voices{display:grid;gap:6px}
-.voice{display:flex;align-items:center;gap:10px;min-height:44px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;border-radius:12px;padding:6px 10px;cursor:pointer;text-align:left}
-.voice[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.voice .wv{display:flex;gap:2px;align-items:center;height:20px;width:44px;flex:none}
-.voice .wv i{flex:1;background:var(--ink);border-radius:2px;height:20%}
-.voice[aria-pressed=true] .wv i{background:var(--red)}
-.voice small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
-.voice strong{display:block;font-size:15px;line-height:1.2}
-@media(max-width:900px){.studio{grid-template-columns:1fr}.panel{border-left:0;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.canvas{--h:clamp(240px,62vw,460px)}}
-@media(max-width:520px){.time{display:none}.tl .blk{font-size:0;padding:0}}
+.lib{margin:56px auto 0;max-width:1120px;padding:0 max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.item{text-align:left}
+.item .frame{border-radius:14px;box-shadow:none;cursor:pointer}
+.item .frame::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/24px no-repeat;transition:transform .2s,opacity .2s;pointer-events:none}
+.item .frame.playing::after{opacity:0}
+.item .frame:hover::after{transform:scale(1.06)}
+.item .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}
+.item .meta span{color:var(--mute)}
+.note{margin-top:22px;font-size:13px;color:var(--mute)}
 
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
-.step .n{font-size:clamp(64px,8vw,112px);line-height:.9;color:var(--red)}
-.step h3{margin:14px 0 8px}
-.step p{color:var(--mute)}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.end{padding-bottom:clamp(96px,16vh,168px)}
+footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:24px max(5vw,20px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 
-/* matrix */
-.mx-head{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
-.big{font-size:clamp(56px,9vw,128px);line-height:.9}
-.mx{margin-top:36px;display:grid;gap:22px}
-.mx-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
-.mx-row>b{font-size:17px}
-.mx-row>b small{display:block;font-weight:500;color:var(--mute);font-size:14px}
-.tiles{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;align-items:flex-end}
-.tile{flex:none;height:150px;aspect-ratio:var(--ar);background:#fff;border:2px solid #000;position:relative;container-type:size;overflow:hidden;color:#000}
-.tile.r{background:#e4002b;color:#fff;border-color:#e4002b}
-.tile p{position:absolute;left:8cqmin;right:8cqmin;top:50%;transform:translateY(-50%);font-weight:800;font-variation-settings:'wdth' 118;font-size:12cqmin;line-height:1}
-.tile span{position:absolute;left:6cqmin;bottom:5cqmin;font-size:11px;font-weight:700;background:#000;color:#fff;padding:2px 6px}
-.tile.r span{background:#fff;color:#e4002b}
-@media(max-width:600px){.mx-row{grid-template-columns:1fr}.tile{height:120px}}
-
-/* features */
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,44px);margin-top:44px}
-.feat{border-top:2px solid var(--line);padding-top:16px}
-.feat h3{margin-bottom:8px}
-.feat p{color:var(--mute)}
-@media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feats{grid-template-columns:1fr}}
-
-/* compare */
-.red-band{background:var(--red);color:#fff}
-.red-band .rule{border-color:#fff}
-.red-band .lead{color:#ffe3e8}
-table{width:100%;border-collapse:collapse;margin-top:34px;font-size:16px}
-th,td{text-align:left;padding:14px 12px;border-bottom:1.5px solid #ffffff66;vertical-align:top}
-thead th{border-bottom:3px solid #fff;font-size:14px}
-tbody tr:last-child td{font-weight:800;background:#fff;color:var(--red)}
-td:first-child{font-weight:700}
-.nw{white-space:nowrap}
-
-/* pricing */
-.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border:2px solid var(--ink)}
-.plan{padding:24px 20px;display:flex;flex-direction:column;gap:14px;border-right:2px solid var(--ink)}
-.plan:last-child{border-right:0}
-.plan.hi{background:var(--ink);color:var(--bg)}
-.plan.hi .btn{background:var(--red);border-color:var(--red);color:#fff}
-.plan .amt{font-size:clamp(40px,4vw,52px);line-height:1;white-space:nowrap}
-.plan .amt small{font-size:15px;font-weight:600;font-variation-settings:'wdth' 100}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
-.plan li{padding-left:20px;position:relative}
-.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;background:var(--red);transform:rotate(45deg)}
-.plan .btn{margin-top:auto}
-.plan .for{font-size:14px;opacity:.75}
-.billing{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
-.billing .seg{width:260px}
-@media(max-width:980px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.plan:nth-child(2){border-right:0}.plan:nth-child(-n+2){border-bottom:2px solid var(--ink)}}
-@media(max-width:560px){.prices{grid-template-columns:1fr}.plan{border-right:0;border-bottom:2px solid var(--ink)}.plan:last-child{border-bottom:0}}
-
-/* faq */
-.faq{margin-top:30px;max-width:860px}
-details{border-top:2px solid var(--line)}
-details:last-child{border-bottom:2px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:700;font-size:18px;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;background:var(--red);transform:translateY(-50%) rotate(45deg);transition:transform .25s}
-details[open] summary::after{transform:translateY(-50%) rotate(135deg) scale(.8)}
-details p{padding:0 0 20px;color:var(--mute);max-width:70ch}
-
-/* final */
-.final{background:var(--ink);color:var(--bg)}
-.final .urlform{border-color:var(--bg)}
-.final .lead{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.final .btn.red{border-color:var(--red)}
-footer{padding:28px max(5vw,16px);display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-footer .wrap{width:100%;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.player{transition:none}}
+.in{opacity:0;transform:translateY(12px);animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.4s}
+@keyframes in{to{opacity:1;transform:none}}
+@media(max-width:640px){
+  form{flex-direction:column;border-radius:22px}
+  form input{min-height:50px;text-align:center}
+  .lib{grid-template-columns:1fr}
+  .flow{flex-direction:column}
+  .sound{right:10px;bottom:10px;min-height:32px;padding:0 12px;font-size:13px}
+  .flow i{width:1px;height:28px}
+  .flow i::after{right:-3px;top:auto;bottom:0;transform:rotate(135deg)}
+}
+@media(prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<nav aria-label="Navigation principale">
-  <div class="wrap">
-    <a class="logo x" href="#top"><span class="kf" aria-hidden="true"></span>SUPERMOTION</a>
-    <div class="links">
-      <a href="#studio">Studio</a>
-      <a href="#versions">Déclinaisons</a>
-      <a href="#fonctions">Fonctionnalités</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <a class="btn" href="#top" data-focus-url>Créer ma vidéo</a>
-  </div>
+<nav>
+  <a class="logo" href="#top">SUPERMOTION</a>
+  <a class="navlink" href="#bibliotheque">Bibliothèque</a>
 </nav>
 
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div class="hero-top">
-      <div>
-        <h1 class="x">Votre produit, en pub motion design. En 5 minutes.</h1>
-      </div>
-      <div>
-        <p class="lead">Collez l'URL de votre app ou de votre SaaS. SUPERMOTION écrit le script, anime votre interface, pose la voix et livre toutes les versions : horizontale, verticale, carrée, en français et en anglais.</p>
-        <form class="urlform" id="urlform" autocomplete="off">
-          <label for="url" style="position:absolute;left:-9999px">URL de votre site</label>
-          <input id="url" name="url" type="text" inputmode="url" placeholder="votre-saas.com" spellcheck="false">
-          <button class="btn red" type="submit">Générer ma vidéo</button>
-        </form>
-        <p class="note">Essayez avec n'importe quelle adresse : l'aperçu ci-dessous est une simulation jouée dans votre navigateur.</p>
-      </div>
-    </div>
-
-    <section class="studio" id="studio" aria-label="Studio de démonstration">
-      <div class="viewer">
-        <div class="canvas">
-          <div class="player" id="player">
-            <div class="stage" id="stage">
-              <div class="s-grid"></div>
-              <div class="s-brand"><i></i><span id="sBrand">Ledgr</span></div>
-              <div class="s-hook" id="sHook"></div>
-              <div class="s-card" id="sCard">
-                <div class="t"><span id="cTitle">Facture n° 0142</span><span>●●●</span></div>
-                <div class="l" data-i="0"><span id="cL1">Refonte du site</span><span>1 200 €</span></div>
-                <div class="l" data-i="1"><span id="cL2">Maintenance</span><span>300 €</span></div>
-                <div class="tot"><span>Total</span><span>1 500 €</span></div>
-                <div class="s-stamp" id="sStamp">Payée</div>
-              </div>
-              <div class="s-feat" id="sFeat"></div>
-              <div class="s-wipe" id="sWipe"></div>
-              <div class="s-cta" id="sCta"></div>
-              <div class="s-sub" id="sSub"></div>
-              <div class="s-busy" id="sBusy"><span id="busyTxt">Lecture du site…</span><div class="bar"><i id="busyBar"></i></div></div>
-            </div>
-          </div>
-        </div>
-        <div class="transport">
-          <button class="play" id="play" aria-label="Pause"><svg viewBox="0 0 16 16" id="playIco"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button>
-          <span class="time" id="time">0:00 / 0:12</span>
-          <div class="tl" id="tl" role="slider" aria-label="Position dans la vidéo" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="blk" style="--w:28">Accroche</div>
-            <div class="blk" style="--w:30">Démo produit</div>
-            <div class="blk" style="--w:22">Bénéfices</div>
-            <div class="blk" style="--w:20">Appel à l'action</div>
-            <div class="ph" id="ph"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="ctl">
-          <label for="dyn">Dynamisme <span class="val" id="dynVal">Équilibré</span></label>
-          <input type="range" id="dyn" min="0" max="100" value="55">
-        </div>
-        <div class="ctl">
-          <span class="lab" id="angLab">Angle</span>
-          <div class="seg" role="group" aria-labelledby="angLab" data-k="angle">
-            <button type="button" data-v="probleme" aria-pressed="true">Problème</button>
-            <button type="button" data-v="demo" aria-pressed="false">Démo</button>
-            <button type="button" data-v="resultat" aria-pressed="false">Résultat</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <span class="lab" id="fmtLab">Format</span>
-          <div class="seg" role="group" aria-labelledby="fmtLab" data-k="fmt">
-            <button type="button" data-v="16x9" aria-pressed="true">16:9</button>
-            <button type="button" data-v="9x16" aria-pressed="false">9:16</button>
-            <button type="button" data-v="1x1" aria-pressed="false">1:1</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <span class="lab" id="lngLab">Langue</span>
-          <div class="seg" role="group" aria-labelledby="lngLab" data-k="lang">
-            <button type="button" data-v="fr" aria-pressed="true">Français</button>
-            <button type="button" data-v="en" aria-pressed="false">English</button>
-          </div>
-        </div>
-        <div class="ctl">
-          <span class="lab">Voix</span>
-          <div class="voices" id="voices"></div>
-        </div>
-      </div>
-    </section>
-    <p class="note">Marque fictive « Ledgr » utilisée pour la démonstration. Collez votre URL pour y mettre votre nom.</p>
-  </div>
+<header class="hero c" id="top">
+  <h1 class="in">Rendez vos idées visibles.</h1>
+  <p class="sub in d1">Collez l'URL de votre app ou de votre SaaS. SUPERMOTION en fait une bibliothèque de vidéos professionnelles, et continue d'en produire.</p>
+  <form class="in d2" id="f1" novalidate>
+    <label for="u1" style="position:absolute;left:-9999px">URL de votre site</label>
+    <input id="u1" type="text" inputmode="url" placeholder="votre-app.com" spellcheck="false" autocomplete="off">
+    <button class="btn" type="submit">Créer ma bibliothèque</button>
+  </form>
+  <p class="msg" id="m1" aria-live="polite"></p>
 </header>
 
-<section class="band" aria-labelledby="how">
-  <div class="wrap">
-    <div class="rule"><h2 class="x" id="how">Trois gestes. Pas de logiciel de montage.</h2></div>
-    <div class="steps">
-      <div class="step"><div class="n x">1</div><h3>Collez votre URL</h3><p>SUPERMOTION lit votre site : couleurs, typo, logo, captures de l'interface, promesse et fonctionnalités. Votre kit de marque est prêt sans rien uploader.</p></div>
-      <div class="step"><div class="n x">2</div><h3>Réglez au curseur</h3><p>Dynamisme, angle, voix, langue, format. Chaque réglage modifie la vidéo en direct. Pour changer une phrase, vous modifiez le texte et l'animation suit.</p></div>
-      <div class="step"><div class="n x">3</div><h3>Exportez toutes les versions</h3><p>Un clic génère chaque combinaison en MP4, sous-titres inclus. Prêtes pour Meta, TikTok, YouTube, LinkedIn et votre page d'accueil.</p></div>
-    </div>
+<div class="reel in d3">
+  <div class="frame">
+    <video id="hero" src="v/calendly.mp4" poster="v/calendly.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <button class="sound" id="snd" type="button">Activer le son</button>
   </div>
+</div>
+
+<section class="c">
+  <h2>Un studio de production, en continu.</h2>
+  <div class="flow" aria-label="De l'idée à la bibliothèque">
+    <span>Une idée</span><i aria-hidden="true"></i>
+    <span>Une app</span><i aria-hidden="true"></i>
+    <span>Une bibliothèque de vidéos</span>
+  </div>
+  <p class="lead">Lancement, nouvelle fonctionnalité, publicité, réseaux sociaux. À chaque étape de votre produit, une vidéo prête, à votre image, sans tournage ni agence.</p>
 </section>
 
-<section class="band" id="versions" aria-labelledby="vtitle" style="background:var(--grey)">
-  <div class="wrap">
-    <div class="rule mx-head">
-      <div>
-        <h2 class="x" id="vtitle">Une URL, 18 vidéos prêtes à tester.</h2>
-        <p class="lead" style="margin-top:14px">3 angles × 3 formats × 2 langues. Vous testez vos accroches en pub au lieu de débattre de la meilleure en réunion.</p>
-      </div>
-      <div class="big x" aria-hidden="true">×18</div>
-    </div>
-    <div class="mx" id="mx"></div>
+<section id="bibliotheque">
+  <div class="c">
+    <h2>Déjà produites.</h2>
   </div>
+  <div class="lib" id="lib"></div>
+  <p class="note c">Réalisées par SUPERMOTION à partir des sites publics de ces marques, à titre de démonstration. Non commandées par elles.</p>
 </section>
 
-<section class="band" id="fonctions" aria-labelledby="ftitle">
-  <div class="wrap">
-    <div class="rule"><h2 class="x" id="ftitle">Tout ce qu'une agence motion vous facture, en automatique.</h2></div>
-    <div class="feats" id="feats"></div>
-  </div>
-</section>
-
-<section class="band red-band" aria-labelledby="ctitle">
-  <div class="wrap">
-    <div class="rule"><h2 class="x" id="ctitle">Le prix d'une version, pour toutes les versions.</h2>
-      <p class="lead" style="margin-top:14px">Ordres de grandeur constatés pour une vidéo produit de 20 à 30 secondes.</p></div>
-    <table class="stack">
-      <thead><tr><th>Option</th><th>Prix</th><th>Délai</th><th>Versions livrées</th><th>Modifier une phrase</th></tr></thead>
-      <tbody>
-        <tr><td>Agence motion design</td><td class="nw">2 000 à 5 000 €</td><td class="nw">2 à 4 semaines</td><td>1 à 2</td><td>Un aller-retour de plus</td></tr>
-        <tr><td>Freelance</td><td class="nw">500 à 1 500 €</td><td class="nw">1 à 2 semaines</td><td>1</td><td>Selon disponibilité</td></tr>
-        <tr><td>SUPERMOTION</td><td class="nw">dès 29 €/mois</td><td class="nw">5 minutes</td><td>18</td><td>Vous tapez, c'est refait</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="band" id="tarifs" aria-labelledby="ptitle">
-  <div class="wrap">
-    <div class="rule"><h2 class="x" id="ptitle">Tarifs</h2>
-      <p class="lead" style="margin-top:14px">Une vidéo = une URL et toutes ses déclinaisons. Sans engagement, annulable en un clic.</p></div>
-    <div class="billing">
-      <div class="seg" role="group" aria-label="Facturation" id="bill">
-        <button type="button" data-v="m" aria-pressed="true">Mensuel</button>
-        <button type="button" data-v="y" aria-pressed="false">Annuel −20 %</button>
-      </div>
-    </div>
-    <div class="prices" id="prices"></div>
-  </div>
-</section>
-
-<section class="band" id="faq" aria-labelledby="qtitle" style="padding-top:0">
-  <div class="wrap">
-    <div class="rule"><h2 class="x" id="qtitle">Questions fréquentes</h2></div>
-    <div class="faq" id="faqList"></div>
-  </div>
-</section>
-
-<section class="band final" aria-labelledby="endt">
-  <div class="wrap">
-    <h2 class="x" id="endt" style="font-size:clamp(38px,6vw,76px)">Votre prochaine pub est déjà sur votre site.</h2>
-    <p class="lead" style="margin-top:16px">Collez l'adresse, on s'occupe de l'animer.</p>
-    <form class="urlform" id="urlform2" autocomplete="off">
-      <label for="url2" style="position:absolute;left:-9999px">URL de votre site</label>
-      <input id="url2" type="text" inputmode="url" placeholder="votre-saas.com" spellcheck="false">
-      <button class="btn red" type="submit">Générer ma vidéo</button>
-    </form>
-  </div>
+<section class="c end">
+  <h2>Votre prochaine vidéo commence par une URL.</h2>
+  <form id="f2" novalidate style="margin-top:40px">
+    <label for="u2" style="position:absolute;left:-9999px">URL de votre site</label>
+    <input id="u2" type="text" inputmode="url" placeholder="votre-app.com" spellcheck="false" autocomplete="off">
+    <button class="btn" type="submit">Créer ma bibliothèque</button>
+  </form>
+  <p class="msg" id="m2" aria-live="polite"></p>
 </section>
 
 <footer>
-  <div class="wrap">
-    <a class="logo x" href="#top" style="font-size:16px"><span class="kf" aria-hidden="true"></span>SUPERMOTION</a>
-    <span>Vidéos motion design générées à partir de votre site.</span>
-    <span>© 2026 SUPERMOTION</span>
-  </div>
+  <span>SUPERMOTION</span>
+  <span>© 2026</span>
 </footer>
 
 <script>
 {
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const eo=x=>1-Math.pow(1-clamp(x),3);
-const back=(x,s)=>{x=clamp(x);const c=s+1;return 1+c*Math.pow(x-1,3)+s*Math.pow(x-1,2)};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const COPY={
- fr:{hook:{probleme:'Encore 3 heures sur vos factures ?',demo:'{P}, en 20 secondes.',resultat:'Vos factures partent toutes seules.'},
-  open:{probleme:'Encore trois heures perdues sur vos factures ?',demo:'Voici {P}, en vingt secondes.',resultat:'Et si vos factures partaient toutes seules ?'},
-  sub:['Avec {P}, la facture se crée pendant que vous travaillez.','Devis, relances, paiements : tout est automatique.','Essayez {P} gratuitement.'],
-  feats:['Devis','Relances','Paiements'],cta:'Essayez {P} gratuitement',title:'Facture n° 0142',l1:'Refonte du site',l2:'Maintenance',stamp:'Payée'},
- en:{hook:{probleme:'Still losing 3 hours on invoices?',demo:'{P}, in 20 seconds.',resultat:'Your invoices send themselves.'},
-  open:{probleme:'Still losing three hours on invoices?',demo:'Meet {P}, in twenty seconds.',resultat:'What if your invoices sent themselves?'},
-  sub:['With {P}, invoices build themselves while you work.','Quotes, reminders, payments: all automatic.','Try {P} for free.'],
-  feats:['Quotes','Reminders','Payments'],cta:'Try {P} for free',title:'Invoice #0142',l1:'Website redesign',l2:'Maintenance',stamp:'Paid'}
-};
-const VOICES={fr:[['Léa','Chaleureuse, conversationnelle',.6],['Hugo','Posé, grave',.4],['Nora','Énergique, rapide',.95]],
- en:[['Ava','Warm, conversational',.6],['James','Calm, deep',.4],['Mia','Upbeat, fast',.95]]};
-const FMT={'16x9':['16/9',16/9],'9x16':['9/16',9/16],'1x1':['1/1',1]};
-const WIN=[[0,.28],[.28,.58],[.58,.8],[.8,1]];
-
-const st={angle:'probleme',fmt:'16x9',lang:'fr',voice:0,dyn:.55,P:'Ledgr',u:0,playing:!reduce,busy:0};
-const player=$('#player'),hookEl=$('#sHook'),card=$('#sCard'),stamp=$('#sStamp'),feat=$('#sFeat'),wipe=$('#sWipe'),cta=$('#sCta'),sub=$('#sSub');
-const lines=[...card.querySelectorAll('.l')];
-let hookWords=[],subLines=[];
-
-const fill=s=>s.replace(/\{P\}/g,st.P);
-function build(){
- const c=COPY[st.lang];
- hookWords=fill(c.hook[st.angle]).split(' ');
- hookEl.innerHTML=hookWords.map(w=>'<span>'+esc(w)+'</span>').join('');
- subLines=[fill(c.open[st.angle]),...c.sub.map(fill)];
- cta.innerHTML=esc(fill(c.cta))+'<br><b>'+esc(st.P.toLowerCase())+'.com</b>';
- $('#cTitle').textContent=c.title;$('#cL1').textContent=c.l1;$('#cL2').textContent=c.l2;stamp.textContent=c.stamp;
- $('#sBrand').textContent=st.P;
- renderVoices();
+const LIB=[['n8n','Automatisation','n8n'],['Revolut','Banque','revolut'],['Shopify','E-commerce, voix off','shopify'],['Calendly','Prise de rendez-vous','calendly']];
+const lib=document.getElementById('lib');
+lib.innerHTML=LIB.map(([n,t,f])=>'<div class="item"><div class="frame" data-f="'+f+'" role="button" tabindex="0" aria-label="Lire la vidéo '+n+'"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" preload="none" playsinline></video></div><div class="meta"><b>'+n+'</b><span>'+t+' · 30 s</span></div></div>').join('');
+const vids=[...lib.querySelectorAll('video')];
+const hero=document.getElementById('hero');
+function toggle(fr){
+  const v=fr.querySelector('video');
+  if(v.paused){vids.forEach(o=>{if(o!==v){o.pause();o.parentElement.classList.remove('playing')}});
+    hero.muted=true;snd.textContent='Activer le son';
+    v.controls=true;v.play().catch(()=>{});fr.classList.add('playing')}
+  else{v.pause();fr.classList.remove('playing')}
 }
-function renderVoices(){
- $('#voices').innerHTML=VOICES[st.lang].map((v,i)=>'<button type="button" class="voice" data-i="'+i+'" aria-pressed="'+(i===st.voice)+'"><span class="wv">'+Array.from({length:9},()=>'<i></i>').join('')+'</span><span><strong>'+esc(v[0])+'</strong><small>'+esc(v[1])+'</small></span></button>').join('');
-}
-$('#voices').addEventListener('click',e=>{const b=e.target.closest('.voice');if(!b)return;st.voice=+b.dataset.i;renderVoices()});
+lib.addEventListener('click',e=>{const fr=e.target.closest('.frame');if(fr&&e.target.tagName!=='VIDEO')toggle(fr);else if(fr&&!fr.classList.contains('playing'))toggle(fr)});
+lib.addEventListener('keydown',e=>{const fr=e.target.closest('.frame');if(fr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(fr)}});
+vids.forEach(v=>v.addEventListener('ended',()=>v.parentElement.classList.remove('playing')));
 
-function dur(){return 15-7*st.dyn}
-function frame(){
- const u=st.u,d=st.dyn,s=.3+2.4*d,stag=.045-.03*d,dist=10+30*d;
- // hook
- const [a0,a1]=WIN[0];
- const outH=1-eo((u-(a1-.03))/.03);
- hookWords.forEach((w,k)=>{const el=hookEl.children[k];if(!el)return;
-  const p=(u-a0-.01-k*stag)/(.09-.04*d);
-  const y=(1-back(p,s))*dist,sc=1+(1-eo(p))*.6*d;
-  el.style.transform='translateY('+y+'cqh) scale('+sc+')';el.style.opacity=clamp(p*3)*outH});
- // card
- const [b0,b1]=WIN[1],pc=(u-b0)/(.1-.04*d),outC=1-eo((u-(b1-.03))/.03);
- const cx=(1-back(pc,s*.8))*70;
- card.style.opacity=u>=b0&&u<b1?Math.min(clamp(pc*4),outC):0;
- card.style.transform='translate(calc(-50% + '+cx+'cqw),-56%) rotate('+((1-eo(pc))*6*d)+'deg)';
- lines.forEach((l,i)=>{const p=(u-b0-.06-i*.04)/.05;l.style.opacity=clamp(p);l.style.transform='translateX('+(1-eo(p))*-6+'cqmin)'});
- const ps=(u-b0-.17)/(.05-.02*d);
- stamp.style.opacity=clamp(ps*5);stamp.style.transform='rotate(-8deg) scale('+(1+(1-back(ps,s))*1.4)+')';
- // feats
- const [c0,c1]=WIN[2],fl=(c1-c0)/3,fi=Math.floor((u-c0)/fl),words=COPY[st.lang].feats;
- if(u>=c0&&u<c1&&words[fi]){const lp=(u-c0-fi*fl)/fl;feat.textContent=words[fi];
-  feat.style.opacity=clamp(lp*6)*clamp((1-lp)*8);
-  feat.style.transform='translateY(-50%) scale('+(1+(1-back(lp*2.5,s))*(.5+.6*d))+') rotate('+((1-eo(lp*2.5))*-4*d)+'deg)';
-  feat.style.color=fi===1?'#e4002b':'#000'}else feat.style.opacity=0;
- // cta
- const [e0]=WIN[3],pw=(u-e0)/(.06-.025*d);
- wipe.style.clipPath='inset('+(1-eo(pw))*100+'% 0 0 0)';
- const pt=(u-e0-.04)/.08;
- cta.style.opacity=clamp(pt*3);cta.style.transform='translateY(calc(-50% + '+(1-back(pt,s))*12+'cqh))';
- // subtitles
- const si=u<WIN[1][0]?0:u<WIN[2][0]?1:u<WIN[3][0]?2:3,sw=WIN[si],sp=(u-sw[0])/(sw[1]-sw[0]);
- const ws=subLines[si].split(' '),on=Math.floor(clamp(sp*1.25)*ws.length);
- sub.innerHTML=ws.map((w,i)=>'<span class="'+(i<on?'on':'')+'">'+esc(w)+'</span>').join(' ');
- sub.style.opacity=si===3?0:1;
- // voice bars
- const en=VOICES[st.lang][st.voice][2],t=performance.now()/1000;
- document.querySelectorAll('.voice[aria-pressed=true] .wv i').forEach((b,i)=>{b.style.height=(st.playing?20+Math.abs(Math.sin(t*(4+en*8)+i*1.3))*80*en:20)+'%'});
- // timeline
- $('#ph').style.left=(u*100)+'%';
- document.querySelectorAll('.tl .blk').forEach((b,i)=>b.classList.toggle('on',i===si));
- const D=dur(),cur=u*D,f=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
- $('#time').textContent=f(cur)+' / '+f(D);
- $('#tl').setAttribute('aria-valuenow',Math.round(u*100));
-}
+const snd=document.getElementById('snd');
+snd.addEventListener('click',()=>{hero.muted=!hero.muted;if(!hero.muted){hero.currentTime=0;hero.play().catch(()=>{});vids.forEach(o=>o.pause())}snd.textContent=hero.muted?'Activer le son':'Couper le son'});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){hero.removeAttribute('autoplay');hero.pause()}
 
-let last=performance.now();
-function loop(now){
- const dt=(now-last)/1000;last=now;
- if(st.playing&&!st.busy){st.u=(st.u+dt/dur())%1}
- frame();requestAnimationFrame(loop);
-}
-
-function setPlay(p){st.playing=p;$('#play').setAttribute('aria-label',p?'Pause':'Lecture');
- $('#playIco').innerHTML=p?'<rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/>':'<path d="M4 2l10 6-10 6z"/>'}
-$('#play').addEventListener('click',()=>setPlay(!st.playing));
-const tl=$('#tl');
-const seek=e=>{const r=tl.getBoundingClientRect();st.u=clamp((e.clientX-r.left)/r.width,0,.999)};
-tl.addEventListener('pointerdown',e=>{seek(e);tl.setPointerCapture(e.pointerId)});
-tl.addEventListener('pointermove',e=>{if(e.buttons)seek(e)});
-tl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){st.u=Math.min(.999,st.u+.04);e.preventDefault()}if(e.key==='ArrowLeft'){st.u=Math.max(0,st.u-.04);e.preventDefault()}});
-
-const dynLab=v=>v<25?'Calme':v<50?'Posé':v<75?'Équilibré':'Nerveux';
-$('#dyn').addEventListener('input',e=>{st.dyn=e.target.value/100;$('#dynVal').textContent=dynLab(+e.target.value)});
-document.querySelectorAll('.panel .seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- st[g.dataset.k]=b.dataset.v;
- if(g.dataset.k==='fmt'){const f=FMT[st.fmt];player.style.setProperty('--ar',f[0]);player.style.setProperty('--arn',f[1])}
- if(g.dataset.k==='lang')st.voice=Math.min(st.voice,2);
- build();st.u=0;}));
-
-// generation from URL
-function brandFrom(v){v=v.trim();if(!v)return null;
- let h=v;try{h=new URL(/^https?:\/\//i.test(v)?v:'https://'+v).hostname}catch(e){}
- h=h.replace(/^www\./,'').split('.')[0].replace(/[^a-z0-9À-ſ-]/gi,'');
- if(!h)return null;h=h.slice(0,14);return h.charAt(0).toUpperCase()+h.slice(1)}
-function generate(v){
- const b=brandFrom(v);if(!b){$('#url').focus();return}
- document.getElementById('studio').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
- const steps=['Lecture de '+b+'…','Extraction du kit de marque…','Écriture du script…','Animation des scènes…','Pose de la voix…'];
- const busy=$('#sBusy'),bar=$('#busyBar');busy.classList.add('show');st.busy=1;let i=0;
- const tick=()=>{if(i<steps.length){$('#busyTxt').textContent=steps[i];bar.style.width=((i+1)/steps.length*100)+'%';i++;setTimeout(tick,520)}
-  else{st.P=b;build();st.u=0;busy.classList.remove('show');st.busy=0;bar.style.width=0;setPlay(true)}};
- tick();
-}
-$('#urlform').addEventListener('submit',e=>{e.preventDefault();generate($('#url').value)});
-$('#urlform2').addEventListener('submit',e=>{e.preventDefault();const v=$('#url2').value;$('#url').value=v;generate(v)});
-document.querySelectorAll('[data-focus-url]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#url').focus({preventScroll:true}),400)));
-
-// matrix
-const ANG=[['probleme','Problème','Accroche douleur'],['demo','Démo','Le produit en action'],['resultat','Résultat','Le bénéfice final']];
-$('#mx').innerHTML=ANG.map(([k,n,d],ai)=>'<div class="mx-row"><b>'+n+'<small>'+d+'</small></b><div class="tiles">'+
- Object.entries(FMT).flatMap(([fk,f])=>['fr','en'].map(l=>'<div class="tile'+((ai+(l==='en'))%2?' r':'')+'" style="--ar:'+f[0]+'"><p>'+esc(COPY[l].hook[k].replace(/\{P\}/g,'Ledgr'))+'</p><span>'+fk.replace('x',':')+' · '+l.toUpperCase()+'</span></div>')).join('')+'</div></div>').join('');
-
-// features
-const FEATS=[['Script écrit pour vous','Accroche, démonstration, bénéfices, appel à l’action. Écrit à partir de votre site, dans le ton de votre marque.'],
- ['Kit de marque automatique','Couleurs, typographies, logo et captures d’interface récupérés depuis votre URL. Rien à uploader.'],
- ['Voix off IA, ou la vôtre','Une vingtaine de voix par langue. Sur l’offre Studio, clonez votre propre voix en 2 minutes d’enregistrement.'],
- ['Traduction en un clic','Français, anglais, espagnol, allemand… Le texte, la voix, les sous-titres et l’animation sont recalés pour chaque langue.'],
- ['Édition par le texte','Changez un mot dans le script : la scène, la voix et les sous-titres se mettent à jour. Pas de timeline à toucher.'],
- ['Sous-titres animés','Mot par mot, aux couleurs de votre marque. Indispensable pour les vidéos regardées sans le son sur mobile.'],
- ['Musique synchronisée','Les coupes et les animations tombent sur le rythme. Le dynamisme choisi pilote aussi le tempo.'],
- ['Export prêt à diffuser','MP4 jusqu’en 4K, aux formats Meta, TikTok, YouTube et LinkedIn. Fichier de sous-titres fourni.'],
- ['Code source de l’animation','Chaque vidéo est générée en code : vous pouvez l’intégrer en animation légère sur votre page d’accueil.']];
-$('#feats').innerHTML=FEATS.map(([t,d])=>'<div class="feat"><h3>'+t+'</h3><p>'+d+'</p></div>').join('');
-
-// pricing
-const PLANS=[['Essai','Pour voir le rendu',0,['1 vidéo par mois','Format 16:9 uniquement','720p avec filigrane','3 voix'],'Commencer gratuitement'],
- ['Créateur','Fondateurs solo, petites apps',29,['10 vidéos par mois','Toutes les déclinaisons (×18)','1080p sans filigrane','2 langues','Toute la bibliothèque de voix'],'Choisir Créateur'],
- ['Studio','Équipes marketing, SaaS en croissance',79,['40 vidéos par mois','Export 4K','12 langues','Clonage de votre voix','Plusieurs kits de marque'],'Choisir Studio',1],
- ['Agence','Agences et freelances',249,['150 vidéos par mois','Marques clients illimitées','Marque blanche','Accès API','Support prioritaire'],'Choisir Agence']];
-function renderPrices(y){
- $('#prices').innerHTML=PLANS.map(([n,f,p,l,c,hi])=>{const v=y?Math.round(p*.8):p;
-  return '<div class="plan'+(hi?' hi':'')+'"><div><h3 class="x" style="font-size:22px">'+n+'</h3><p class="for">'+f+'</p></div><div class="amt x">'+(p?v+' €':'0 €')+' <small>'+(p?'/ mois':'')+'</small></div><ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul><a class="btn'+(hi?'':' ghost')+'" href="#top" data-focus-url>'+c+'</a></div>'}).join('');
- document.querySelectorAll('#prices [data-focus-url]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#url').focus({preventScroll:true}),400)));
-}
-$('#bill').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- $('#bill').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderPrices(b.dataset.v==='y')});
-
-// faq
-const FAQ=[['Faut-il savoir faire du montage ?','Non. Vous réglez des curseurs et vous modifiez du texte. Il n’y a ni timeline ni calques à manipuler.'],
- ['Ça marche avec quel type de produit ?','Les apps web, les SaaS et les applications mobiles qui ont une page de présentation. SUPERMOTION s’appuie sur ce que votre site montre déjà.'],
- ['Qu’est-ce qu’une « déclinaison » ?','La même vidéo adaptée à un autre format (horizontal, vertical, carré), à une autre langue ou à un autre angle d’accroche. Une vidéo produit jusqu’à 18 déclinaisons, comptées comme une seule vidéo.'],
- ['Puis-je utiliser les vidéos en publicité ?','Oui, sur les offres payantes. Les vidéos vous appartiennent et peuvent être diffusées sur Meta, TikTok, YouTube, LinkedIn ou ailleurs.'],
- ['Et si le résultat ne me plaît pas ?','Changez l’angle, le dynamisme ou une phrase du script : la vidéo est régénérée en quelques secondes, sans coût supplémentaire.'],
- ['Puis-je utiliser ma propre voix ?','Oui, sur les offres Studio et Agence. Enregistrez environ deux minutes de lecture et votre voix est disponible dans toutes les langues.']];
-$('#faqList').innerHTML=FAQ.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('');
-
-build();renderPrices(false);
-if(reduce){st.u=.4;setPlay(false)}
-requestAnimationFrame(loop);
+function host(v){v=v.trim();if(!v)return'';try{return new URL(/^https?:\/\//i.test(v)?v:'https://'+v).hostname.replace(/^www\./,'')}catch(e){return''}}
+[['f1','u1','m1'],['f2','u2','m2']].forEach(([f,u,m])=>{
+  document.getElementById(f).addEventListener('submit',e=>{e.preventDefault();
+    const h=host(document.getElementById(u).value),out=document.getElementById(m);
+    if(!h||!h.includes('.')){out.textContent='Entrez l’adresse de votre site, par exemple votre-app.com.';document.getElementById(u).focus();return}
+    out.textContent='La création de bibliothèque pour '+h+' ouvre très bientôt.';
+  });
+});
 }
 </script>
 </body>
