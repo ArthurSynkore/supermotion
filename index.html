@@ -153,7 +153,12 @@ footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:2
 <script>
 {
 // Ajouter une vidéo = une ligne : [marque, catégorie, fichier dans v/ (sans extension)]
-const LIB=[['Calendly','Prise de rendez-vous','calendly'],['n8n','Automatisation','n8n'],['Revolut','Banque','revolut'],['Shopify','E-commerce, voix off','shopify']];
+const LIB=[
+['Stripe','Paiements','stripe'],['Strava','Sport','strava'],['Revolut','Banque','revolut'],['Dashdoc','Transport','dashdoc'],
+['Calendly','Prise de rendez-vous','calendly'],['Batch','Marketing mobile, voix off','batch'],['n8n','Automatisation','n8n'],
+['Notion','Espace de travail','notion'],['Insyder','Créateurs de contenu','insyder'],['Shopify','E-commerce, voix off','shopify'],
+['NordVPN','Cybersécurité, voix off','nordvpn'],['Airtable','Bases de données','airtable'],['Nomadia','Tournées terrain, voix off','nomadia'],
+['Nelved','Création de sites, voix off','nelved']];
 const track=document.getElementById('track');
 const card=([n,t,f],dup)=>'<div class="item"'+(dup?' aria-hidden="true"':'')+'><div class="frame" data-f="'+f+'" data-n="'+n+'" role="button" tabindex="'+(dup?-1:0)+'" aria-label="Regarder la vidéo '+n+'"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video></div><div class="meta"><b>'+n+'</b><span>'+t+' · 30 s</span></div></div>';
 // la liste est doublée pour que le défilement boucle sans couture
