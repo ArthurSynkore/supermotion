@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SUPERMOTION — Rendez vos idées visibles</title>
-<meta name="description" content="Collez l'URL de votre app ou de votre SaaS. SUPERMOTION en fait une bibliothèque de vidéos professionnelles, et continue d'en produire.">
+<title>RYMEMBER — Rendez vos idées visibles</title>
+<meta name="description" content="Collez l'URL de votre app ou de votre SaaS. RYMEMBER en fait une bibliothèque de vidéos professionnelles, et continue d'en produire.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,14 +57,20 @@ h2{font-size:clamp(34px,5vw,60px)}
 .flow span:last-child{padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff}
 .lead{margin:28px auto 0;max-width:36em;color:var(--mute);text-wrap:balance}
 
-.lib{margin:56px auto 0;max-width:1120px;padding:0 max(5vw,20px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
-.item{text-align:left}
+.lib{margin:56px 0 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:clamp(14px,2vw,24px);width:max-content;animation:defile var(--dur,60s) linear infinite}
+.lib:hover .track,.lib:focus-within .track{animation-play-state:paused}
+@keyframes defile{to{transform:translateX(calc(-50% - clamp(14px,2vw,24px)/2))}}
+.item{width:clamp(280px,34vw,460px);flex:none;text-align:left}
 .item .frame{border-radius:14px;box-shadow:none;cursor:pointer}
-.item .frame::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/24px no-repeat;transition:transform .2s,opacity .2s;pointer-events:none}
-.item .frame.playing::after{opacity:0}
-.item .frame:hover::after{transform:scale(1.06)}
+.item .frame::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/24px no-repeat;opacity:0;transform:scale(.9);transition:transform .2s,opacity .2s;pointer-events:none}
+.item .frame:hover::after,.item .frame:focus-visible::after{opacity:1;transform:none}
 .item .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}
 .item .meta span{color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:max(4vw,16px);background:rgba(10,10,10,.82);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal video{width:min(1200px,100%);max-height:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
+.modal button{position:absolute;top:16px;right:16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:0 16px;min-height:40px;cursor:pointer}
 .note{margin-top:22px;font-size:13px;color:var(--mute)}
 
 .end{padding-bottom:clamp(96px,16vh,168px)}
@@ -76,25 +82,24 @@ footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:2
 @media(max-width:640px){
   form{flex-direction:column;border-radius:22px}
   form input{min-height:50px;text-align:center}
-  .lib{grid-template-columns:1fr}
   .flow{flex-direction:column}
   .sound{right:10px;bottom:10px;min-height:32px;padding:0 12px;font-size:13px}
   .flow i{width:1px;height:28px}
   .flow i::after{right:-3px;top:auto;bottom:0;transform:rotate(135deg)}
 }
-@media(prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}.track{animation:none}.lib{overflow-x:auto}}
 </style>
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#top">SUPERMOTION</a>
+  <a class="logo" href="#top">RYMEMBER</a>
   <a class="navlink" href="#bibliotheque">Bibliothèque</a>
 </nav>
 
 <header class="hero c" id="top">
   <h1 class="in">Rendez vos idées visibles.</h1>
-  <p class="sub in d1">Collez l'URL de votre app ou de votre SaaS. SUPERMOTION en fait une bibliothèque de vidéos professionnelles, et continue d'en produire.</p>
+  <p class="sub in d1">Collez l'URL de votre app ou de votre SaaS. RYMEMBER en fait une bibliothèque de vidéos professionnelles, et continue d'en produire.</p>
   <form class="in d2" id="f1" novalidate>
     <label for="u1" style="position:absolute;left:-9999px">URL de votre site</label>
     <input id="u1" type="text" inputmode="url" placeholder="votre-app.com" spellcheck="false" autocomplete="off">
@@ -124,8 +129,8 @@ footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:2
   <div class="c">
     <h2>Déjà produites.</h2>
   </div>
-  <div class="lib" id="lib"></div>
-  <p class="note c">Réalisées par SUPERMOTION à partir des sites publics de ces marques, à titre de démonstration. Non commandées par elles.</p>
+  <div class="lib" id="lib"><div class="track" id="track"></div></div>
+  <p class="note c">Réalisées par RYMEMBER à partir des sites publics de ces marques, à titre de démonstration. Non commandées par elles.</p>
 </section>
 
 <section class="c end">
@@ -138,32 +143,41 @@ footer{border-top:1px solid var(--line);max-width:1240px;margin:0 auto;padding:2
   <p class="msg" id="m2" aria-live="polite"></p>
 </section>
 
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Lecture de la vidéo"><video id="mv" controls playsinline></video><button type="button" id="mclose">Fermer</button></div>
+
 <footer>
-  <span>SUPERMOTION</span>
+  <span>RYMEMBER</span>
   <span>© 2026</span>
 </footer>
 
 <script>
 {
-const LIB=[['n8n','Automatisation','n8n'],['Revolut','Banque','revolut'],['Shopify','E-commerce, voix off','shopify'],['Calendly','Prise de rendez-vous','calendly']];
-const lib=document.getElementById('lib');
-lib.innerHTML=LIB.map(([n,t,f])=>'<div class="item"><div class="frame" data-f="'+f+'" role="button" tabindex="0" aria-label="Lire la vidéo '+n+'"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" preload="none" playsinline></video></div><div class="meta"><b>'+n+'</b><span>'+t+' · 30 s</span></div></div>').join('');
-const vids=[...lib.querySelectorAll('video')];
+// Ajouter une vidéo = une ligne : [marque, catégorie, fichier dans v/ (sans extension)]
+const LIB=[['Calendly','Prise de rendez-vous','calendly'],['n8n','Automatisation','n8n'],['Revolut','Banque','revolut'],['Shopify','E-commerce, voix off','shopify']];
+const track=document.getElementById('track');
+const card=([n,t,f],dup)=>'<div class="item"'+(dup?' aria-hidden="true"':'')+'><div class="frame" data-f="'+f+'" data-n="'+n+'" role="button" tabindex="'+(dup?-1:0)+'" aria-label="Regarder la vidéo '+n+'"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video></div><div class="meta"><b>'+n+'</b><span>'+t+' · 30 s</span></div></div>';
+// la liste est doublée pour que le défilement boucle sans couture
+let row=LIB.map(x=>card(x,0)).join('');let fill=LIB.map(x=>card(x,1)).join('');
+while(LIB.length<6&&fill.length<row.length*2)fill+=LIB.map(x=>card(x,1)).join('');
+track.innerHTML=LIB.length<6?row+fill+row+fill:row+fill;
+track.style.setProperty('--dur',(track.children.length*7.5)+'s');
 const hero=document.getElementById('hero');
-function toggle(fr){
-  const v=fr.querySelector('video');
-  if(v.paused){vids.forEach(o=>{if(o!==v){o.pause();o.parentElement.classList.remove('playing')}});
-    hero.muted=true;snd.textContent='Activer le son';
-    v.controls=true;v.play().catch(()=>{});fr.classList.add('playing')}
-  else{v.pause();fr.classList.remove('playing')}
-}
-lib.addEventListener('click',e=>{const fr=e.target.closest('.frame');if(fr&&e.target.tagName!=='VIDEO')toggle(fr);else if(fr&&!fr.classList.contains('playing'))toggle(fr)});
-lib.addEventListener('keydown',e=>{const fr=e.target.closest('.frame');if(fr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(fr)}});
-vids.forEach(v=>v.addEventListener('ended',()=>v.parentElement.classList.remove('playing')));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// les vignettes jouent en silence seulement quand elles sont visibles
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
+track.querySelectorAll('video').forEach(v=>io.observe(v));
+const modal=document.getElementById('modal'),mv=document.getElementById('mv');
+function open(fr){const f=fr.dataset.f;mv.src='v/'+f+'.mp4';mv.poster='v/'+f+'.jpg';modal.classList.add('open');hero.muted=true;snd.textContent='Activer le son';mv.currentTime=0;mv.play().catch(()=>{});document.getElementById('mclose').focus()}
+function close(){mv.pause();mv.removeAttribute('src');mv.load();modal.classList.remove('open')}
+track.addEventListener('click',e=>{const fr=e.target.closest('.frame');if(fr)open(fr)});
+track.addEventListener('keydown',e=>{const fr=e.target.closest('.frame');if(fr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(fr)}});
+document.getElementById('mclose').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
 
 const snd=document.getElementById('snd');
-snd.addEventListener('click',()=>{hero.muted=!hero.muted;if(!hero.muted){hero.currentTime=0;hero.play().catch(()=>{});vids.forEach(o=>o.pause())}snd.textContent=hero.muted?'Activer le son':'Couper le son'});
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){hero.removeAttribute('autoplay');hero.pause()}
+snd.addEventListener('click',()=>{hero.muted=!hero.muted;if(!hero.muted){hero.currentTime=0;hero.play().catch(()=>{})}snd.textContent=hero.muted?'Activer le son':'Couper le son'});
+if(reduce){hero.removeAttribute('autoplay');hero.pause()}
 
 function host(v){v=v.trim();if(!v)return'';try{return new URL(/^https?:\/\//i.test(v)?v:'https://'+v).hostname.replace(/^www\./,'')}catch(e){return''}}
 [['f1','u1','m1'],['f2','u2','m2']].forEach(([f,u,m])=>{
