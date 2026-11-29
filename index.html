@@ -16,31 +16,31 @@ PICTURE: a real film playing under the hero, then the library.
 COLOUR and TYPE: white, ink, one soft grey; Geist only.
 LAYOUT: one centred column, generous air, nothing competing.
 */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--soft:#f4f4f2;--line:#e7e7e4}
+:root{color-scheme:light;--bg:#fff8dc;--ink:#16140f;--mute:#6e6750;--soft:#f6ecc4;--line:#eadfb4;--accent:#3d4fd6;--accent-hover:#3141c2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#fffbea 0%,#fff2c2 38%,#fff6d6 70%,#ffefb8 100%) var(--bg);color:var(--ink);font:17px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 h1,h2{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 p{margin:0}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .c{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:max(5vw,20px);padding-right:max(5vw,20px);text-align:center}
 
 nav{display:flex;justify-content:space-between;align-items:center;max-width:1240px;margin:0 auto;padding:22px max(5vw,20px)}
-.logo{font-weight:600;letter-spacing:.02em;font-size:15px;text-decoration:none}
+.logo{color:var(--accent);font-weight:600;letter-spacing:.02em;font-size:15px;text-decoration:none}
 .navlink{font-size:15px;text-decoration:none;color:var(--mute)}
 .navlink:hover{color:var(--ink)}
 
 .hero{padding-top:clamp(56px,11vh,120px)}
 h1{font-size:clamp(44px,8vw,104px)}
 .sub{margin:26px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--mute);text-wrap:balance}
-form{margin:38px auto 0;max-width:540px;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18);transition:box-shadow .2s,border-color .2s}
-form:focus-within{border-color:#cfcfcb;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -14px rgba(0,0,0,.24)}
+form{margin:38px auto 0;max-width:540px;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:#fffdf5;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18);transition:box-shadow .2s,border-color .2s}
+form:focus-within{border-color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -14px rgba(0,0,0,.24)}
 form input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:0 18px;min-height:48px;color:var(--ink)}
 form input:focus{outline:none}
 form input::placeholder{color:#a3a3a0}
-.btn{border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#000}
+.btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--accent-hover)}
 .msg{min-height:22px;margin-top:14px;font-size:14px;color:var(--mute)}
 
 .reel{margin:clamp(56px,9vh,96px) auto 0;max-width:1120px;padding:0 max(5vw,20px)}
@@ -52,9 +52,9 @@ section{padding:clamp(96px,16vh,168px) 0 0}
 h2{font-size:clamp(34px,5vw,60px)}
 .flow{margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap}
 .flow span{font-size:clamp(18px,2vw,22px);font-weight:500}
-.flow i{display:block;width:clamp(28px,6vw,72px);height:1px;background:var(--ink);position:relative}
-.flow i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--ink);border-right:1px solid var(--ink);transform:rotate(45deg)}
-.flow span:last-child{padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff}
+.flow i{display:block;width:clamp(28px,6vw,72px);height:1px;background:var(--accent);position:relative}
+.flow i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg)}
+.flow span:last-child{padding:10px 18px;border-radius:999px;background:var(--accent);color:#fff}
 .lead{margin:28px auto 0;max-width:36em;color:var(--mute);text-wrap:balance}
 
 .lib{margin:56px 0 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -66,8 +66,6 @@ h2{font-size:clamp(34px,5vw,60px)}
 .item .frame{border-radius:14px;box-shadow:none;cursor:pointer}
 .item .frame::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23111'/%3E%3C/svg%3E") center/24px no-repeat;opacity:0;transform:scale(.9);transition:transform .2s,opacity .2s;pointer-events:none}
 .item .frame:hover::after,.item .frame:focus-visible::after{opacity:1;transform:none}
-.item .meta{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}
-.item .meta span{color:var(--mute)}
 .modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:max(4vw,16px);background:rgba(10,10,10,.82);backdrop-filter:blur(8px)}
 .modal.open{display:flex}
 .modal video{width:min(1200px,100%);max-height:100%;aspect-ratio:16/9;border-radius:16px;background:#000}
@@ -161,7 +159,7 @@ const LIB=[
 ['NordVPN','Cybersécurité, voix off','nordvpn'],['Airtable','Bases de données','airtable'],['Nomadia','Tournées terrain, voix off','nomadia'],
 ['Nelved','Création de sites, voix off','nelved']];
 const tracks=[document.getElementById('track'),document.getElementById('track2')];
-const card=([n,t,f],dup)=>'<div class="item"'+(dup?' aria-hidden="true"':'')+'><div class="frame" data-f="'+f+'" data-n="'+n+'" role="button" tabindex="'+(dup?-1:0)+'" aria-label="Regarder la vidéo '+n+'"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video></div><div class="meta"><b>'+n+'</b><span>'+t+' · 30 s</span></div></div>';
+const card=([n,t,f],dup)=>'<div class="item"'+(dup?' aria-hidden="true"':'')+'><div class="frame" data-f="'+f+'" data-n="'+n+'" role="button" tabindex="'+(dup?-1:0)+'" aria-label="Regarder la vidéo '+n+' ('+t+')"><video src="v/'+f+'.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video></div></div>';
 // deux rangées : une vidéo sur deux en haut, l'autre en bas ; chaque rangée est doublée pour boucler sans couture
 [LIB.filter((_,i)=>i%2==0),LIB.filter((_,i)=>i%2==1)].forEach((list,k)=>{
   let half=list.map(x=>card(x,0)).join('');
