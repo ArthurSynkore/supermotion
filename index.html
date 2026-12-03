@@ -3,33 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RYMEMBER — Rendez vos idées visibles</title>
-<meta name="description" content="Collez l'URL de votre app ou de votre SaaS. RYMEMBER en fait des vidéos motion design de niveau agence, en une heure, et continue d'en produire.">
+<title>RYMEMBER — Des vidéos motion design de niveau agence, depuis votre URL</title>
+<meta name="description" content="Collez l'URL de votre app ou de votre SaaS. RYMEMBER en fait une vidéo motion design de niveau agence en une heure, puis une bibliothèque entière.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /*
-IDEA: une colonne centrale calme qui se lit de haut en bas ; les films restent au bord de l'écran,
-deux colonnes de chaque côté, en miroir, sens opposés, la plus extérieure coupée par le bord.
+IDEA: le produit au centre, les films au bord. Une page qu'on lit de haut en bas comme un parcours :
+coller son URL, voir ce que RYMEMBER en ferait, choisir son style, comprendre le prix.
 COLOUR and TYPE: dégradé jaune pâle RYMEMBER, encre, accent bleu-violet ; Geist uniquement.
 */
-:root{color-scheme:light;--bg:#fff8dc;--ink:#16140f;--mute:#6e6750;--soft:#f6ecc4;--line:#eadfb4;--card:#fffdf5;--accent:#3d4fd6;--accent-hover:#3141c2;
-  --spine:min(720px,100vw - 2 * var(--rail));--rail:clamp(210px,22vw,380px);--col:calc(var(--rail) * .56);--gap:12px}
+:root{color-scheme:light;--bg:#fff8dc;--ink:#16140f;--mute:#6e6750;--soft:#f6ecc4;--line:#eadfb4;--card:#fffdf5;--accent:#3d4fd6;--accent-hover:#3141c2;--tint:rgba(61,79,214,.08);
+  --rail:clamp(210px,21vw,370px);--spine:min(760px,100vw - 2 * var(--rail));--col:calc(var(--rail) * .56);--gap:12px}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(180deg,#fffbea 0%,#fff2c2 38%,#fff6d6 70%,#ffefb8 100%) var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;font-weight:600;text-wrap:balance}
-h1{letter-spacing:-.045em;line-height:1;font-size:clamp(42px,5vw,72px)}
-h2{letter-spacing:-.03em;line-height:1.1;font-size:clamp(28px,2.6vw,38px)}
-h3{font-size:17px;letter-spacing:-.01em}
+h1{letter-spacing:-.05em;line-height:.98;font-size:clamp(44px,5.4vw,80px)}
+h2{letter-spacing:-.035em;line-height:1.05;font-size:clamp(30px,3vw,44px)}
+h3{font-size:17px;letter-spacing:-.01em;line-height:1.3}
 p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--accent);background:var(--tint);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,79,214,.18)}
+.lead{margin-top:16px;color:var(--mute);font-size:17px;max-width:36em;text-wrap:balance}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 
-/* ---------- les films, au bord ---------- */
+/* ---------- films au bord ---------- */
 .side{position:fixed;top:0;bottom:0;width:var(--rail);overflow:hidden;display:flex;gap:var(--gap);z-index:0;
   -webkit-mask:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
-.side.l{left:0;justify-content:flex-start}
+.side.l{left:0}
 .side.r{right:0;flex-direction:row-reverse}
 .side.l .col:first-child{margin-left:calc(var(--col) * -.42)}
 .side.r .col:first-child{margin-right:calc(var(--col) * -.42)}
@@ -46,49 +51,134 @@ a{color:inherit}
 
 /* ---------- colonne centrale ---------- */
 main{position:relative;z-index:1;width:var(--spine);margin:0 auto;padding:0 8px}
-header{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+header{position:sticky;top:12px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;padding:8px 8px 8px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(255,253,245,.82);backdrop-filter:blur(12px)}
 .logo{color:var(--accent);font-weight:600;letter-spacing:.02em;font-size:15px;text-decoration:none}
-nav{display:flex;gap:22px;font-size:14px}
-nav a{text-decoration:none;color:var(--mute)}
+nav{display:flex;gap:20px;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);white-space:nowrap}
 nav a:hover{color:var(--ink)}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.hero{border-top:0;padding:clamp(56px,10vh,120px) 0 64px;text-align:center}
-.kicker{display:inline-block;font-size:13px;font-weight:500;color:var(--accent);background:rgba(61,79,214,.08);padding:5px 12px;border-radius:999px;margin-bottom:22px}
-.sub{margin:22px auto 0;max-width:30em;font-size:clamp(16px,1.25vw,19px);color:var(--mute);text-wrap:balance}
-form{margin:34px auto 0;max-width:560px;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18);transition:box-shadow .2s,border-color .2s}
-form:focus-within{border-color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -14px rgba(0,0,0,.24)}
-form input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:0 16px;min-height:48px;color:var(--ink)}
-form input:focus{outline:none}
-form input::placeholder{color:#a8a08a}
-.btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.hright{display:flex;align-items:center;gap:6px}
+.btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 22px;min-height:48px;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .15s}
 .btn:hover{background:var(--accent-hover)}
+.btn:active{transform:scale(.98)}
+.btn.sm{min-height:38px;padding:0 16px;font-size:14px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{background:var(--card)}
-.msg{min-height:22px;margin-top:12px;font-size:14px;color:var(--mute)}
-.proof{margin-top:26px;display:flex;justify-content:center;gap:12px 30px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.proof strong{color:var(--ink);font-weight:600}
-.lead{margin-top:14px;color:var(--mute);max-width:34em}
+.btn.text{background:none;color:var(--mute);padding:0 10px}
+.btn.text:hover{color:var(--ink)}
+section{padding:96px 0 0}
 
-.steps{margin-top:36px;display:grid;gap:12px}
-.step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.step i{font-style:normal;width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600}
-.step p{color:var(--mute);margin-top:4px;font-size:15px}
+/* hero */
+.hero{padding-top:clamp(64px,11vh,128px);text-align:center}
+.hero .lead{font-size:clamp(17px,1.3vw,20px);max-width:31em}
+.urlbox{margin:34px auto 0;max-width:600px;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.22);transition:box-shadow .2s,border-color .2s}
+.urlbox:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(61,79,214,.12),0 18px 40px -18px rgba(0,0,0,.24)}
+.urlbox span{display:flex;align-items:center;padding-left:18px;color:#a8a08a;font-size:16px}
+.urlbox input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:0 4px;min-height:52px;color:var(--ink)}
+.urlbox input:focus{outline:none}
+.urlbox input::placeholder{color:#a8a08a}
+.urlbox .btn{min-height:52px}
+.reassure{margin-top:14px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute)}
+.reassure span::before{content:"✓";color:var(--accent);font-weight:600;margin-right:6px}
+.msg{min-height:20px;margin-top:8px;font-size:14px;color:#b3401f}
 
-.get{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.get div{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
-.get p{color:var(--mute);font-size:15px;margin-top:4px}
+/* chiffres */
+.stats{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.stats div{padding:22px 14px;text-align:center;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats strong{display:block;font-size:clamp(30px,3vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.stats span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
 
-.plans{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.plan.best{border-color:var(--accent);box-shadow:0 20px 40px -24px rgba(61,79,214,.45)}
+/* mur de marques */
+.brands{margin-top:28px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.brands p{text-align:center;font-size:13px;color:var(--mute);margin-bottom:12px}
+.brands .lane{display:flex;gap:34px;width:max-content;animation:left 60s linear infinite;font-weight:600;font-size:20px;letter-spacing:-.02em;color:#8f8668}
+
+/* studio (onboarding) */
+.studio{margin-top:40px;border:1px solid var(--line);border-radius:24px;background:var(--card);box-shadow:0 30px 70px -40px rgba(0,0,0,.35);overflow:hidden;text-align:left}
+.sbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.sbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.sbar b{margin-left:8px;font-weight:500;color:var(--ink)}
+.sbody{display:grid;grid-template-columns:1fr 1.1fr}
+.spanel{padding:22px;border-right:1px solid var(--line);display:grid;gap:18px;align-content:start}
+.field label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.range{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.range input{width:100%;accent-color:var(--accent)}
+.range output{font-size:13px;color:var(--mute);min-width:62px;text-align:right}
+.spreview{padding:22px;display:flex;flex-direction:column;gap:14px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.screen.vert{aspect-ratio:9/16;max-height:340px;margin:0 auto}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.checks li{display:flex;align-items:center;gap:10px;color:var(--mute)}
+.checks li::before{content:"";width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);flex:none}
+.checks li.done{color:var(--ink)}
+.checks li.done::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--card)}
+.est{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);padding-top:12px;border-top:1px solid var(--line)}
+.est strong{color:var(--ink)}
+
+/* galerie */
+.gallery{margin-top:34px}
+.gallery .screen{box-shadow:0 30px 70px -40px rgba(0,0,0,.45);cursor:pointer}
+.gallery .screen .play{position:absolute;right:14px;bottom:14px;border:0;border-radius:999px;background:rgba(255,255,255,.94);font:inherit;font-size:13px;font-weight:500;padding:0 14px;min-height:36px;cursor:pointer}
+.gtabs{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+
+/* étapes */
+.steps{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.step{padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;margin-bottom:16px}
+.step p{color:var(--mute);margin-top:6px;font-size:15px}
+.step em{display:block;margin-top:12px;font-style:normal;font-size:13px;font-weight:500;color:var(--accent)}
+
+/* fonctionnalités */
+.feats{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feat{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.feat p{color:var(--mute);margin-top:6px;font-size:15px}
+.feat.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.knobs{display:grid;gap:12px}
+.knob{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
+.knob div{height:6px;border-radius:99px;background:var(--soft);position:relative}
+.knob div::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:99px;background:var(--accent)}
+
+/* cas d'usage */
+.uses{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
+.use{padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px}
+.use small{display:block;color:var(--mute);font-size:13px}
+
+/* comparatif */
+.cmp{margin-top:34px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font-size:13px;color:var(--mute);font-weight:500}
+.cmp thead th.us{color:var(--accent);font-weight:600}
+.cmp td.us{background:var(--tint);font-weight:500}
+.cmp tbody th{font-weight:500;color:var(--mute)}
+
+/* tarifs */
+.billing{margin:26px auto 0;display:inline-flex;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.billing button{border:0;background:none;font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;color:var(--mute)}
+.billing button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.billing small{color:var(--accent);font-weight:600;margin-left:4px}
+.billing button[aria-pressed="true"] small{color:#c8cdfc}
+.plans{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px 20px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.plan.best{border-color:var(--accent);box-shadow:0 24px 50px -28px rgba(61,79,214,.5)}
 .plan .tag{position:absolute;top:-11px;left:20px;font-size:12px;font-weight:500;background:var(--accent);color:#fff;padding:2px 10px;border-radius:999px}
-.price{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.plan .who{font-size:13px;color:var(--mute);margin-top:-8px}
+.price{font-size:38px;font-weight:600;letter-spacing:-.04em;line-height:1}
 .price small{font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0}
-.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--mute)}
-.plan li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:2px}
+.per{font-size:13px;color:var(--mute);margin-top:-6px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px;color:var(--ink)}
+.plan li{display:flex;gap:9px}
+.plan li::before{content:"✓";color:var(--accent);font-weight:600}
 .plan .btn{margin-top:auto;width:100%;min-height:44px;font-size:14px}
-.extra{margin-top:16px;font-size:14px;color:var(--mute)}
+.trial{margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border:1px dashed var(--accent);border-radius:18px;background:var(--tint);text-align:left}
+.trial p{font-size:14px;color:var(--mute);margin-top:2px}
+.extra{margin-top:14px;font-size:13px;color:var(--mute)}
 
+/* faq */
 .faq{margin-top:28px}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -97,35 +187,55 @@ summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin-top:10px;color:var(--mute);font-size:15px}
 
-.end{text-align:center}
-.end .btn{margin-top:26px}
-footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:12px;color:#9a917a;text-align:center;text-wrap:balance}
+.end{margin-top:96px;padding:56px 28px;border-radius:28px;background:var(--ink);color:#fff;text-align:center}
+.end .lead{color:#bdb6a0}
+.end .urlbox{background:#24221c;border-color:#3a362c}
+.end .urlbox input{color:#fff}
+footer{margin-top:56px;padding:28px 0 40px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px;font-size:14px}
+footer h4{margin:0 0 10px;font-size:13px;color:var(--mute);font-weight:500}
+footer a{display:block;text-decoration:none;color:var(--ink);margin-bottom:6px}
+footer .legal{grid-column:1/-1;font-size:12px;color:#9a917a;text-wrap:balance}
 
-/* ---------- lecteur ---------- */
-.modal{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(4vw,16px);background:rgba(10,10,10,.86);backdrop-filter:blur(8px)}
+/* lecteur + fenêtre d'inscription */
+.modal{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(4vw,16px);background:rgba(10,10,10,.86);backdrop-filter:blur(8px)}
 .modal.open{display:flex}
 .modal video{width:min(1200px,100%);max-height:calc(100% - 60px);aspect-ratio:16/9;border-radius:16px;background:#000}
 .modal p{color:#fff;font-size:15px;font-weight:500}
-.modal button{position:absolute;top:16px;right:16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:0 16px;min-height:40px;cursor:pointer}
+.modal .x{position:absolute;top:16px;right:16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:500;padding:0 16px;min-height:40px;cursor:pointer}
+.sheet{width:min(440px,100%);background:var(--card);border-radius:24px;padding:28px;text-align:left}
+.sheet h3{font-size:22px;letter-spacing:-.02em}
+.sheet p{color:var(--mute);font-size:15px;margin-top:6px;font-weight:400}
+.sheet .recap{margin:18px 0;padding:14px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--ink);display:grid;gap:4px}
+.sheet input{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;padding:0 14px;min-height:50px;margin-bottom:10px}
+.sheet .btn{width:100%}
+.sheet .gbtn{width:100%;margin-bottom:10px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.sheet .or{text-align:center;font-size:12px;color:var(--mute);margin:4px 0 10px}
 
-/* ---------- écrans étroits ---------- */
+/* écrans étroits */
 .strips{display:none}
-@media(max-width:1100px){.plans{grid-template-columns:1fr}.get{grid-template-columns:1fr}}
+@media(max-width:1100px){.plans,.steps{grid-template-columns:1fr}.feats{grid-template-columns:1fr}.feat.wide{grid-template-columns:1fr}.sbody{grid-template-columns:1fr}.spanel{border-right:0;border-bottom:1px solid var(--line)}nav{display:none}}
 @media(max-width:860px){
   .side{display:none}
-  main{width:100%;padding:0 20px}
-  nav{display:none}
-  form{flex-direction:column;border-radius:22px}
-  form input{min-height:50px;text-align:center}
-  .strips{display:flex;flex-direction:column;gap:10px;margin:36px -20px 0;overflow:hidden;
+  main{width:100%;padding:0 16px}
+  header .btn.text{display:none}
+  .urlbox{flex-direction:column;border-radius:22px}
+  .urlbox span{display:none}
+  .urlbox input{text-align:center;padding:0 12px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .strips{display:flex;flex-direction:column;gap:10px;margin:40px -16px 0;overflow:hidden;
     -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   .row .track{flex-direction:row;width:max-content;animation-name:left}
   .row.rev .track{animation-name:right}
   .row .tile{width:58vw}
+  .cmp{overflow-x:auto}.cmp table{min-width:520px}
+  .trial{flex-direction:column;align-items:flex-start}
+  footer{grid-template-columns:1fr 1fr}
 }
 @keyframes left{from{transform:translateX(0)}to{transform:translateX(calc(-50% - var(--gap) / 2))}}
 @keyframes right{from{transform:translateX(calc(-50% - var(--gap) / 2))}to{transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.track{animation:none!important}.col,.row{overflow:auto}}
+@media(prefers-reduced-motion:reduce){.track,.brands .lane{animation:none!important}.col,.row{overflow:auto}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -133,129 +243,278 @@ footer{padding:28px 0 40px;border-top:1px solid var(--line);font-size:12px;color
 <div class="side l" aria-hidden="true"><div class="col down" id="c0"></div><div class="col" id="c1"></div></div>
 <div class="side r" aria-hidden="true"><div class="col down" id="c3"></div><div class="col" id="c2"></div></div>
 
-<main>
+<main id="top">
   <header>
-    <a class="logo" href="#">RYMEMBER</a>
-    <nav><a href="#comment">Comment ça marche</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav>
+    <a class="logo" href="#top">RYMEMBER</a>
+    <nav><a href="#exemples">Exemples</a><a href="#comment">Fonctionnement</a><a href="#tarifs">Tarifs</a><a href="#faq">FAQ</a></nav>
+    <div class="hright"><a class="btn text sm" href="#" data-signup="login">Se connecter</a><a class="btn sm" href="#top" data-go>Essayer gratuitement</a></div>
   </header>
 
+  <!-- 1. HERO -->
   <section class="hero">
-    <span class="kicker">Accès anticipé</span>
-    <h1>Rendez vos idées visibles.</h1>
-    <p class="sub">Collez l'URL de votre app ou de votre SaaS. RYMEMBER en tire une vidéo motion design de niveau agence en une heure, puis toute une bibliothèque.</p>
-    <form id="f1" novalidate>
+    <span class="eyebrow"><i></i>Accès anticipé ouvert</span>
+    <h1>Votre site devient une vidéo de niveau agence.</h1>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Collez l'URL de votre app ou de votre SaaS. En une heure, RYMEMBER réalise un film motion design unique, avec votre marque, votre interface et un vrai son de studio. Puis il en produit d'autres, en continu.</p>
+    <form class="urlbox" id="f1" novalidate>
       <label for="u1" style="position:absolute;left:-9999px">URL de votre site</label>
+      <span>https://</span>
       <input id="u1" type="text" inputmode="url" placeholder="votre-app.com" spellcheck="false" autocomplete="off">
-      <button class="btn" type="submit">Créer ma vidéo</button>
+      <button class="btn" type="submit">Créer ma vidéo →</button>
     </form>
     <p class="msg" id="m1" aria-live="polite"></p>
+    <div class="reassure"><span>Aperçu gratuit</span><span>Sans carte bancaire</span><span>Prête en ≈ 1 h</span><span>Aucun brief</span></div>
     <div class="strips" aria-hidden="true"><div class="row" id="r0"></div><div class="row rev" id="r1"></div></div>
-    <div class="proof"><span><strong id="nv">70</strong> vidéos produites</span><span><strong id="nb">43</strong> marques</span><span><strong>≈ 1 h</strong> par vidéo</span></div>
+
+    <div class="stats">
+      <div><strong id="nv">70</strong><span>films produits</span></div>
+      <div><strong id="nb">43</strong><span>marques mises en mouvement</span></div>
+      <div><strong>1 h</strong><span>au lieu de 3 semaines</span></div>
+      <div><strong>÷ 15</strong><span>le prix d'une agence</span></div>
+    </div>
+    <div class="brands"><p>Déjà réalisé (en démonstration) pour</p><div class="lane" id="lane"></div></div>
   </section>
 
+  <!-- 2. STUDIO / ONBOARDING -->
+  <section id="studio" class="center">
+    <span class="eyebrow">Le studio</span>
+    <h2>Trois réglages. Le reste, c'est nous.</h2>
+    <p class="lead">Pas de timeline, pas de logiciel de montage. Vous choisissez le format, le ton et la voix ; RYMEMBER réalise.</p>
+    <div class="studio">
+      <div class="sbar"><i></i><i></i><i></i><b id="shost">votre-app.com</b></div>
+      <div class="sbody">
+        <div class="spanel">
+          <div class="field"><label>Format</label><div class="chips" data-k="format"><button class="chip" type="button" aria-pressed="true">16:9 site & YouTube</button><button class="chip" type="button" aria-pressed="false">9:16 TikTok & Reels</button><button class="chip" type="button" aria-pressed="false">1:1 LinkedIn</button></div></div>
+          <div class="field"><label>Ton</label><div class="chips" data-k="ton"><button class="chip" type="button" aria-pressed="true">Dynamique</button><button class="chip" type="button" aria-pressed="false">Premium</button><button class="chip" type="button" aria-pressed="false">Calme</button><button class="chip" type="button" aria-pressed="false">Fun</button></div></div>
+          <div class="field"><label>Voix off</label><div class="chips" data-k="voix"><button class="chip" type="button" aria-pressed="false">Sans voix</button><button class="chip" type="button" aria-pressed="true">Française</button><button class="chip" type="button" aria-pressed="false">Anglaise</button></div></div>
+          <div class="field"><label>Durée</label><div class="range"><input id="dur" type="range" min="15" max="45" step="5" value="20" aria-label="Durée de la vidéo"><output id="durv">20 s</output></div></div>
+          <div class="field"><label>Consigne (facultatif)</label><input id="hint" type="text" placeholder="ex. insister sur la sécurité, cible : DAF" style="width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:14px;padding:0 12px;min-height:42px"></div>
+        </div>
+        <div class="spreview">
+          <div class="screen" id="sscreen"><video id="svid" muted loop playsinline autoplay preload="none" data-src="v/lovable-v2-p.mp4" poster="v/lovable-v2.jpg"></video></div>
+          <ul class="checks" id="checks"><li>Logo et couleurs récupérés</li><li>Typographies détectées</li><li>Captures de l'interface</li><li>Messages clés et chiffres</li><li>Accroche et découpage plan par plan</li></ul>
+          <div class="est"><span>Livraison estimée</span><strong>≈ 1 h · 1 crédit</strong></div>
+          <button class="btn" type="button" data-signup="studio">Générer mon aperçu gratuit</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EXEMPLES -->
+  <section id="exemples" class="center">
+    <span class="eyebrow">Exemples</span>
+    <h2>Chaque vidéo est unique.</h2>
+    <p class="lead">Mêmes outils, jamais les mêmes animations. Choisissez une marque.</p>
+    <div class="gallery">
+      <div class="screen" id="gscreen"><video id="gvid" muted loop playsinline preload="none"></video><button class="play" type="button" id="gplay">▶ Avec le son</button></div>
+      <div class="gtabs" id="gtabs"></div>
+    </div>
+  </section>
+
+  <!-- 4. COMMENT ÇA MARCHE -->
   <section id="comment">
-    <h2>Une URL. Une vidéo. Puis une bibliothèque.</h2>
-    <p class="lead">Pas de brief, pas de vidéo de référence à fournir. RYMEMBER lit votre site comme le ferait un studio.</p>
+    <span class="eyebrow">Comment ça marche</span>
+    <h2>De l'URL à la bibliothèque.</h2>
     <div class="steps">
-      <div class="step"><i>1</i><div><h3>Vous collez votre URL</h3><p>Logo, couleurs, typographies, captures de l'interface et messages clés sont repris de votre site. Rien n'est inventé.</p></div></div>
-      <div class="step"><i>2</i><div><h3>RYMEMBER réalise le film</h3><p>Accroche, découpage plan par plan, animations, transitions, musique et bruitages calés, voix off si vous la voulez.</p></div></div>
-      <div class="step"><i>3</i><div><h3>Vous ajustez, puis vous déclinez</h3><p>Deux retouches incluses par vidéo. Ensuite, versions verticales, autres langues, autres angles : la bibliothèque grandit.</p></div></div>
+      <div class="step"><i>1</i><h3>Vous collez votre URL</h3><p>Logo, couleurs, polices, captures et messages sont repris de votre site. Rien n'est inventé.</p><em>30 secondes</em></div>
+      <div class="step"><i>2</i><h3>RYMEMBER réalise</h3><p>Accroche, découpage, animations, transitions, musique, bruitages calés et voix off.</p><em>≈ 1 heure</em></div>
+      <div class="step"><i>3</i><h3>Vous ajustez et déclinez</h3><p>Une retouche se demande en une phrase. Puis versions verticales, langues, nouveaux angles.</p><em>En continu</em></div>
     </div>
   </section>
 
+  <!-- 5. FONCTIONNALITÉS -->
   <section>
-    <h2>Ce que vous recevez</h2>
-    <div class="get">
-      <div><h3>Une vidéo de 20 à 30 s</h3><p>Format 16:9 en 1080p, prête pour votre site, vos pubs ou un lancement.</p></div>
-      <div><h3>Votre identité, pas un modèle</h3><p>Chaque vidéo est unique : jamais deux fois les mêmes animations.</p></div>
-      <div><h3>Son de studio</h3><p>Musique, bruitages calés sur chaque geste, voix off française ou anglaise.</p></div>
-      <div><h3>Déclinaisons</h3><p>Vertical 9:16 pour TikTok, Reels et Shorts ; versions FR / EN.</p></div>
+    <span class="eyebrow">Ce qui fait la différence</span>
+    <h2>Un studio, pas un modèle.</h2>
+    <div class="feats">
+      <div class="feat wide"><div><h3>Réglez la vidéo comme un son</h3><p>Plus de dynamisme, une voix plus lente, un angle plus premium : chaque réglage se change d'un geste, et la vidéo est refaite.</p></div>
+        <div class="knobs"><div class="knob">Dynamisme<div style="--v:78%"></div></div><div class="knob">Vitesse voix<div style="--v:55%"></div></div><div class="knob">Texte à l'écran<div style="--v:40%"></div></div><div class="knob">Musique<div style="--v:65%"></div></div></div></div>
+      <div class="feat"><h3>Fidèle à votre marque</h3><p>Votre vrai logo, vos vraies couleurs, votre vraie interface. Pas d'images génériques.</p></div>
+      <div class="feat"><h3>Jamais deux fois la même</h3><p>Chaque film est composé pour vous. Vos concurrents n'auront pas la même vidéo.</p></div>
+      <div class="feat"><h3>Son de studio</h3><p>Musique choisie pour le rythme, bruitages calés sur chaque geste, voix off naturelle.</p></div>
+      <div class="feat"><h3>Retouches en une phrase</h3><p>« Le logo arrive trop tard », « plus calme » : vous écrivez, la vidéo est refaite.</p></div>
+      <div class="feat"><h3>Toutes les déclinaisons</h3><p>16:9, 9:16, 1:1 ; français, anglais et plus ; version courte pour les pubs.</p></div>
+      <div class="feat"><h3>Une bibliothèque qui grandit</h3><p>Nouvelle fonctionnalité, nouvelle campagne : de nouvelles vidéos chaque mois.</p></div>
     </div>
   </section>
 
-  <section id="tarifs">
+  <!-- 6. CAS D'USAGE -->
+  <section>
+    <span class="eyebrow">Pour quoi faire</span>
+    <h2>Une vidéo pour chaque moment.</h2>
+    <div class="uses">
+      <div class="use">Vidéo d'accueil du site<small>Expliquer le produit en 20 s</small></div>
+      <div class="use">Publicités Meta et TikTok<small>Plusieurs accroches à tester</small></div>
+      <div class="use">Lancement produit<small>Product Hunt, LinkedIn, X</small></div>
+      <div class="use">Nouvelle fonctionnalité<small>Annonce aux clients</small></div>
+      <div class="use">Onboarding<small>Montrer la valeur dès l'inscription</small></div>
+      <div class="use">Levée de fonds<small>Ouvrir un pitch</small></div>
+      <div class="use">Emails et prospection<small>Une vidéo qui se fait remarquer</small></div>
+    </div>
+  </section>
+
+  <!-- 7. COMPARATIF -->
+  <section>
+    <span class="eyebrow">Comparatif</span>
+    <h2>La qualité d'une agence, la vitesse d'un logiciel.</h2>
+    <div class="cmp"><table>
+      <thead><tr><th></th><th>Agence motion design</th><th>Outils vidéo IA</th><th class="us">RYMEMBER</th></tr></thead>
+      <tbody>
+        <tr><th>Prix d'une vidéo de 30 s</th><td>700 à 3 000 €</td><td>15 à 30 € / mois</td><td class="us">dès 49 €</td></tr>
+        <tr><th>Délai</th><td>2 à 4 semaines</td><td>Minutes</td><td class="us">≈ 1 heure</td></tr>
+        <tr><th>Qualité motion design</th><td>Haute</td><td>Générique</td><td class="us">Niveau agence</td></tr>
+        <tr><th>Votre vraie interface</th><td>Oui</td><td>Rarement</td><td class="us">Oui, tirée du site</td></tr>
+        <tr><th>Brief à rédiger</th><td>Long</td><td>Prompt à écrire</td><td class="us">Juste l'URL</td></tr>
+        <tr><th>Retouches</th><td>2 à 3, en jours</td><td>Tout regénérer</td><td class="us">En une phrase</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <!-- 8. TARIFS -->
+  <section id="tarifs" class="center">
+    <span class="eyebrow">Tarifs</span>
     <h2>Un studio permanent, pour le prix d'une seule vidéo d'agence.</h2>
-    <p class="lead">Une vidéo motion design de 30 s coûte en général de 700 à 3 000 € en agence, avec des semaines d'attente.</p>
+    <div class="billing" role="group" aria-label="Facturation"><button type="button" aria-pressed="true" data-bill="m">Mensuel</button><button type="button" aria-pressed="false" data-bill="y">Annuel <small>−20 %</small></button></div>
     <div class="plans">
-      <div class="plan"><h3>Starter</h3><div class="price">190 € <small>/ mois</small></div><ul><li>3 vidéos par mois</li><li>2 retouches par vidéo</li><li>Voix off FR ou EN</li></ul><a class="btn ghost" href="#top" data-go>Commencer</a></div>
-      <div class="plan best"><span class="tag">Le plus choisi</span><h3>Pro</h3><div class="price">490 € <small>/ mois</small></div><ul><li>10 vidéos par mois</li><li>2 retouches par vidéo</li><li>Versions verticales 9:16</li><li>Versions FR + EN</li></ul><a class="btn" href="#top" data-go>Commencer</a></div>
-      <div class="plan"><h3>Studio</h3><div class="price">990 € <small>/ mois</small></div><ul><li>25 vidéos par mois</li><li>Retouches prioritaires</li><li>Verticales et langues incluses</li><li>Plusieurs marques</li></ul><a class="btn ghost" href="#top" data-go>Commencer</a></div>
+      <div class="plan"><h3>Starter</h3><p class="who">Pour lancer un produit</p><div class="price" data-m="190" data-y="152">190 € <small>/ mois</small></div><p class="per">3 crédits · 63 € la vidéo</p><ul><li>3 vidéos par mois</li><li>2 retouches par vidéo</li><li>Voix off FR ou EN</li><li>Export 1080p</li></ul><a class="btn ghost" href="#" data-signup="Starter">Choisir Starter</a></div>
+      <div class="plan best"><span class="tag">Le plus choisi</span><h3>Pro</h3><p class="who">Pour une équipe marketing</p><div class="price" data-m="490" data-y="392">490 € <small>/ mois</small></div><p class="per">10 crédits · 49 € la vidéo</p><ul><li>10 vidéos par mois</li><li>2 retouches par vidéo</li><li>Versions 9:16 et 1:1 incluses</li><li>FR + EN sur chaque vidéo</li><li>Crédits reportés 1 mois</li></ul><a class="btn" href="#" data-signup="Pro">Choisir Pro</a></div>
+      <div class="plan"><h3>Studio</h3><p class="who">Pour les agences et les scale-ups</p><div class="price" data-m="990" data-y="792">990 € <small>/ mois</small></div><p class="per">25 crédits · 40 € la vidéo</p><ul><li>25 vidéos par mois</li><li>Retouches prioritaires</li><li>Toutes les déclinaisons</li><li>Plusieurs marques</li><li>Accès API (bientôt)</li></ul><a class="btn ghost" href="#" data-signup="Studio">Choisir Studio</a></div>
     </div>
-    <p class="extra">Sans abonnement : 79 € la vidéo. Prix HT, sans engagement, résiliable à tout moment.</p>
+    <div class="trial"><div><h3>Pas encore sûr ? Commencez par l'aperçu gratuit.</h3><p>Le storyboard et l'accroche de votre vidéo, offerts. Ou une vidéo à l'unité : 79 €.</p></div><a class="btn" href="#top" data-go>Essayer</a></div>
+    <p class="extra">1 crédit = 1 vidéo de 15 à 30 s. Retouche supplémentaire : 9 €. Prix HT, sans engagement.</p>
   </section>
 
+  <!-- 9. FAQ -->
   <section id="faq">
-    <h2>Questions</h2>
+    <span class="eyebrow">FAQ</span>
+    <h2>Questions fréquentes</h2>
     <div class="faq">
-      <details><summary>Combien de temps pour recevoir ma vidéo ?</summary><p>Environ une heure après l'envoi de votre URL. Chaque retouche prend en général 15 à 30 minutes.</p></details>
-      <details><summary>Qu'est-ce qu'une retouche ?</summary><p>Un aller-retour : vous dites ce qui ne vous plaît pas (un plan, un texte, le rythme, la musique) et la vidéo est refaite en conséquence. Deux sont incluses par vidéo.</p></details>
-      <details><summary>Dois-je fournir un script ou des images ?</summary><p>Non. Tout est tiré de votre site. Vous pouvez ajouter une consigne (angle, public, ton) si vous le souhaitez.</p></details>
-      <details><summary>Les vidéos m'appartiennent-elles ?</summary><p>Oui, vous les utilisez librement : site, publicités, réseaux sociaux, présentations.</p></details>
+      <details><summary>Combien de temps pour recevoir ma vidéo ?</summary><p>Environ une heure après l'envoi de votre URL. Une retouche prend en général 15 à 30 minutes. Vous êtes prévenu par email.</p></details>
+      <details><summary>Qu'est-ce qu'un crédit ?</summary><p>Un crédit = une vidéo de 15 à 30 secondes, avec deux retouches incluses. Sur Pro et Studio, les déclinaisons (vertical, carré, autre langue) ne consomment pas de crédit.</p></details>
+      <details><summary>Qu'est-ce qu'une retouche ?</summary><p>Un aller-retour : vous écrivez ce qui ne vous plaît pas (un plan, un texte, le rythme, la musique) et la vidéo est refaite.</p></details>
+      <details><summary>Dois-je fournir un script ou des images ?</summary><p>Non. Tout est tiré de votre site. Vous pouvez ajouter une consigne (angle, public, ton).</p></details>
+      <details><summary>Que contient l'aperçu gratuit ?</summary><p>Le découpage plan par plan de votre vidéo et les 5 premières secondes animées, pour juger avant de payer.</p></details>
+      <details><summary>Les vidéos m'appartiennent-elles ?</summary><p>Oui. Vous les utilisez librement : site, publicités, réseaux, présentations. La musique est sous licence commerciale.</p></details>
+      <details><summary>Puis-je arrêter à tout moment ?</summary><p>Oui, sans engagement. Vous gardez toutes les vidéos produites.</p></details>
       <details><summary>Et les vidéos de cette page ?</summary><p>Ce sont des démonstrations réalisées par RYMEMBER à partir des sites publics de ces marques. Elles n'ont pas été commandées par ces marques.</p></details>
     </div>
   </section>
 
-  <section class="end">
+  <!-- 10. FIN -->
+  <div class="end">
     <h2>Votre première vidéo, dans une heure.</h2>
-    <a class="btn" href="#top" data-go>Coller mon URL</a>
-  </section>
+    <p class="lead" style="margin-left:auto;margin-right:auto">Collez votre URL. L'aperçu est offert.</p>
+    <form class="urlbox" id="f2" novalidate><label for="u2" style="position:absolute;left:-9999px">URL de votre site</label><span>https://</span><input id="u2" type="text" inputmode="url" placeholder="votre-app.com" spellcheck="false" autocomplete="off"><button class="btn" type="submit">Créer ma vidéo →</button></form>
+    <p class="msg" id="m2" aria-live="polite" style="color:#ffb59c"></p>
+  </div>
 
-  <footer>RYMEMBER © 2026. Vidéos de démonstration réalisées à partir des sites publics des marques citées, non commandées par elles.</footer>
+  <footer>
+    <div><a class="logo" href="#top">RYMEMBER</a><p style="color:var(--mute);margin-top:8px">Rendez vos idées visibles.</p></div>
+    <div><h4>Produit</h4><a href="#studio">Le studio</a><a href="#exemples">Exemples</a><a href="#tarifs">Tarifs</a></div>
+    <div><h4>Aide</h4><a href="#faq">FAQ</a><a href="#comment">Fonctionnement</a></div>
+    <p class="legal">RYMEMBER © 2026. Les vidéos de démonstration sont réalisées à partir des sites publics des marques citées et n'ont pas été commandées par elles. Les noms et marques appartiennent à leurs propriétaires.</p>
+  </footer>
 </main>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Lecture de la vidéo"><video id="mv" controls playsinline></video><p id="mt"></p><button type="button" id="mclose">Fermer</button></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Lecture de la vidéo"><video id="mv" controls playsinline></video><p id="mt"></p><button class="x" type="button" data-close>Fermer</button></div>
 
+<div class="modal" id="signup" role="dialog" aria-modal="true" aria-labelledby="sut">
+  <div class="sheet" id="sheet">
+    <h3 id="sut">Créez votre compte</h3>
+    <p id="sus">Votre aperçu gratuit est prêt à être lancé.</p>
+    <div class="recap" id="recap"></div>
+    <form id="fs" novalidate>
+      <button class="btn gbtn" type="button" id="gsign">Continuer avec Google</button>
+      <div class="or">ou</div>
+      <label for="em" style="position:absolute;left:-9999px">Email professionnel</label>
+      <input id="em" type="email" placeholder="vous@entreprise.com" autocomplete="email">
+      <button class="btn" type="submit">Lancer mon aperçu</button>
+      <p class="msg" id="ms" aria-live="polite"></p>
+    </form>
+  </div>
+  <button class="x" type="button" data-close>Fermer</button>
+</div>
 <script>
 {
 // Ajouter une vidéo = une ligne : [marque, fichier dans v/ sans extension]
-// v/<fichier>.mp4 = vidéo complète (avec le son), v/<fichier>-p.mp4 = aperçu léger muet, v/<fichier>.jpg = affiche
+// v/<fichier>.mp4 = vidéo complète (avec le son), v/<fichier>-p.mp4 = aperçu muet léger, v/<fichier>.jpg = affiche
 const LIB=[["Strava","strava-v5"],["Strava","strava-v4"],["Filigran","filigran-v3"],["Maekn","maekn-v1"],["Filigran","filigran-v2"],["Dailyfy","dailyfy-v2"],["Filigran","filigran-v1"],["Lovable","lovable-v3"],["Wispr Flow","wispr-flow-v3"],["Wispr Flow","wispr-flow-v2"],["ChatGPT","chatgpt-v5"],["Yauda","yauda-v4"],["Yauda","yauda-v3"],["Corma","corma-v3"],["Knockk","knockk-v3"],["Joko","joko-v1"],["Knockk","knockk-v2"],["Yauda","yauda-v2"],["Leedpulse","leedpulse-v1"],["Anybuddy","anybuddy-v3"],["Knockk","knockk-v1"],["Corma","corma-v2"],["Yauda","yauda-v2b"],["Dialog","dialog-v1"],["Corma","corma-v1"],["Claude","claude-v11"],["Telegram","telegram-v1"],["Claude","claude-v10"],["CapCut","capcut-v1"],["Wispr Flow","wispr-flow-v1"],["Strava","strava-v3"],["Salesforce","salesforce-v1"],["Atlassian","atlassian-v1"],["Deblock","deblock-v1"],["Anybuddy","anybuddy-v2"],["Dailyfy","dailyfy-v1"],["Toasty","toasty-v1"],["Yauda","yauda-v1"],["Shopify","shopify-v1"],["Anybuddy","anybuddy-v1"],["Lovable","lovable-v3b"],["Lovable","lovable-v2"],["Visifoot","visifoot-v1"],["Hostinger","hostinger-v1"],["Lovable","lovable-v1"],["Fresheo","fresheo-v2"],["Belorder","belorder-v3"],["Flunter","flunter-v2"],["Qonto","qonto-v2"],["Qonto","qonto-v1"],["Flunter","flunter-v1"],["Docform","docform-v2"],["Crisp","crisp-v2"],["Docform","docform-v1"],["Orizons","orizons-v1"],["Crisp","crisp-v1"],["Calendly","calendly"],["n8n","n8n"],["Revolut","revolut"],["Shopify","shopify"],["Stripe","stripe"],["Strava","strava"],["Dashdoc","dashdoc"],["Batch","batch"],["Notion","notion"],["Insyder","insyder"],["NordVPN","nordvpn"],["Airtable","airtable"],["Nomadia","nomadia"],["Nelved","nelved"]];
+// vidéos mises en avant dans la galerie
+const BEST=[["Lovable","lovable-v2"],["Corma","corma-v2"],["Knockk","knockk-v1"],["Yauda","yauda-v2"],["Dailyfy","dailyfy-v2"],["Hostinger","hostinger-v1"],["Orizons","orizons-v1"],["Docform","docform-v1"],["Strava","strava"],["Stripe","stripe"]];
+const $=id=>document.getElementById(id);
+const brands=[...new Set(LIB.map(x=>x[0]))];
+$('nv').textContent=LIB.length;$('nb').textContent=brands.length;
+const lane=brands.map(b=>'<span>'+b+'</span>').join('');$('lane').innerHTML=lane+lane;
 
-document.getElementById('nv').textContent=LIB.length;
-document.getElementById('nb').textContent=new Set(LIB.map(x=>x[0].toLowerCase())).size;
-
-// mélange stable, puis on évite deux fois la même marque d'affilée
+// colonnes au bord
 let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
 const list=LIB.slice().sort(()=>rnd()-.5);
-for(let i=1;i<list.length;i++)if(list[i][0]===list[i-1][0]){const j=list.findIndex((x,k)=>k>i&&x[0]!==list[i-1][0]);if(j>0)[list[i],list[j]]=[list[j],list[i]]}
-
-const tile=([n,f],tab)=>'<button class="tile" type="button" data-f="'+f+'" data-n="'+n+'" tabindex="'+tab+'" aria-label="Regarder la vidéo '+n+'"><video data-src="v/'+f+'-p.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video><b>'+n+'</b></button>';
-const fill=(el,items,speed)=>{const h=items.map(x=>tile(x,-1)).join('');el.innerHTML='<div class="track">'+h+h+'</div>';el.firstChild.style.setProperty('--dur',(items.length*speed)+'s')};
-
-// 4 colonnes : extérieure gauche, intérieure gauche, intérieure droite, extérieure droite
+const tile=([n,f])=>'<button class="tile" type="button" data-f="'+f+'" data-n="'+n+'" tabindex="-1" aria-label="Regarder la vidéo '+n+'"><video data-src="v/'+f+'-p.mp4" poster="v/'+f+'.jpg" muted loop playsinline preload="none"></video><b>'+n+'</b></button>';
+const fill=(el,items,speed)=>{const h=items.map(tile).join('');el.innerHTML='<div class="track">'+h+h+'</div>';el.firstChild.style.setProperty('--dur',(items.length*speed)+'s')};
 const cols=[[],[],[],[]];list.forEach((x,i)=>cols[[1,2,0,3][i%4]].push(x));
-// dans chaque colonne, jamais deux fois la même marque l'une sous l'autre (boucle comprise)
 const same=(c,i)=>c[i][0]===c[(i+c.length-1)%c.length][0]||c[i][0]===c[(i+1)%c.length][0];
-for(let pass=0;pass<4;pass++)cols.forEach((c,a)=>c.forEach((_,i)=>{if(!same(c,i))return;
+for(let p=0;p<4;p++)cols.forEach(c=>c.forEach((_,i)=>{if(!same(c,i))return;
   for(const d of cols)for(let j=0;j<d.length;j++){[c[i],d[j]]=[d[j],c[i]];if(!same(c,i)&&!same(d,j))return;[c[i],d[j]]=[d[j],c[i]]}}));
-const speeds=[4.2,5.2,5.2,4.2]; // en miroir : les intérieures plus calmes
-cols.forEach((c,i)=>fill(document.getElementById('c'+i),c,speeds[i]));
-// mobile : deux rangées
-fill(document.getElementById('r0'),list.filter((_,i)=>i%2===0),4.5);
-fill(document.getElementById('r1'),list.filter((_,i)=>i%2===1),4.5);
+[4.2,5.2,5.2,4.2].forEach((sp,i)=>fill($('c'+i),cols[i],sp));
+fill($('r0'),list.filter((_,i)=>i%2===0),4.5);fill($('r1'),list.filter((_,i)=>i%2===1),4.5);
 
-// les aperçus ne se chargent et ne jouent que lorsqu'ils sont visibles
+// ne charger et jouer que ce qui est visible
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
-  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else v.pause()}),{threshold:.05});
-document.querySelectorAll('.tile video').forEach(v=>io.observe(v));
+  if(e.isIntersecting){if(!v.src&&v.dataset.src)v.src=v.dataset.src;if(!reduce)v.play().catch(()=>{})}else v.pause()}),{threshold:.05});
+const watch=()=>document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));watch();
 
-// lecteur plein écran, avec le son
-const modal=document.getElementById('modal'),mv=document.getElementById('mv'),mt=document.getElementById('mt');
-document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;
-  mv.src='v/'+t.dataset.f+'.mp4';mv.poster='v/'+t.dataset.f+'.jpg';mt.textContent=t.dataset.n;modal.classList.add('open');mv.currentTime=0;mv.play().catch(()=>{});document.getElementById('mclose').focus()});
-function close(){mv.pause();mv.removeAttribute('src');mv.load();modal.classList.remove('open')}
-document.getElementById('mclose').addEventListener('click',close);
-modal.addEventListener('click',e=>{if(e.target===modal)close()});
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('u1').focus({preventScroll:true}),500)}));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+// galerie
+const gvid=$('gvid');let cur=BEST[0];
+function show(b){cur=b;gvid.dataset.src='v/'+b[1]+'-p.mp4';gvid.src=gvid.dataset.src;gvid.poster='v/'+b[1]+'.jpg';if(!reduce)gvid.play().catch(()=>{});
+  document.querySelectorAll('#gtabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===b[1]))}
+$('gtabs').innerHTML=BEST.map(b=>'<button class="chip" type="button" data-f="'+b[1]+'" aria-pressed="false">'+b[0]+'</button>').join('');
+$('gtabs').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)show(BEST.find(b=>b[1]===c.dataset.f))});
+gvid.preload='metadata';show(BEST[0]);
+const open=(f,n)=>{const m=$('modal'),mv=$('mv');mv.src='v/'+f+'.mp4';mv.poster='v/'+f+'.jpg';$('mt').textContent=n;m.classList.add('open');mv.currentTime=0;mv.play().catch(()=>{});m.querySelector('.x').focus()};
+$('gplay').addEventListener('click',e=>{e.stopPropagation();open(cur[1],cur[0])});
+$('gscreen').addEventListener('click',()=>open(cur[1],cur[0]));
+document.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(t.dataset.f,t.dataset.n)});
 
+// studio : réglages
+const state={format:'16:9 site & YouTube',ton:'Dynamique',voix:'Française',duree:20,url:''};
+document.querySelectorAll('.chips[data-k]').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;
+  g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));state[g.dataset.k]=c.textContent;
+  if(g.dataset.k==='format'){const sc=$('sscreen'),v=$('svid');const vert=c.textContent.startsWith('9:16');sc.classList.toggle('vert',vert);sc.style.aspectRatio=c.textContent.startsWith('1:1')?'1/1':'';sc.style.maxHeight=c.textContent.startsWith('1:1')?'300px':'';if(sc.style.aspectRatio)sc.style.margin='0 auto';}}));
+$('dur').addEventListener('input',e=>{state.duree=+e.target.value;$('durv').textContent=e.target.value+' s'});
+function runChecks(){const li=[...document.querySelectorAll('#checks li')];li.forEach(l=>l.classList.remove('done'));li.forEach((l,i)=>setTimeout(()=>l.classList.add('done'),350+i*450))}
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){runChecks();o.disconnect()}},{threshold:.4}).observe($('studio'));
+
+// URL -> studio
 function host(v){v=v.trim();if(!v)return'';try{return new URL(/^https?:\/\//i.test(v)?v:'https://'+v).hostname.replace(/^www\./,'')}catch(e){return''}}
-document.getElementById('f1').addEventListener('submit',e=>{e.preventDefault();
-  const u=document.getElementById('u1'),h=host(u.value),out=document.getElementById('m1');
-  if(!h||!h.includes('.')){out.textContent='Entrez l’adresse de votre site, par exemple votre-app.com.';u.focus();return}
-  out.textContent='Merci ! La création automatique pour '+h+' ouvre très bientôt : vous serez parmi les premiers.';
-});
+function takeUrl(inp,out){const h=host($(inp).value);
+  if(!h||!h.includes('.')){$(out).textContent='Entrez l’adresse de votre site, par exemple votre-app.com.';$(inp).focus();return}
+  $(out).textContent='';state.url=h;$('shost').textContent=h;$('studio').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(runChecks,500)}
+$('f1').addEventListener('submit',e=>{e.preventDefault();takeUrl('u1','m1')});
+$('f2').addEventListener('submit',e=>{e.preventDefault();takeUrl('u2','m2')});
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(()=>$('u1').focus({preventScroll:true}),500)}));
+
+// inscription
+const su=$('signup');
+document.querySelectorAll('[data-signup]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const k=b.dataset.signup;
+  $('sut').textContent=k==='login'?'Connexion':'Créez votre compte';
+  $('sus').textContent=k==='studio'?'Votre aperçu gratuit est prêt à être lancé.':k==='login'?'Accédez à votre bibliothèque.':'Formule '+k+' sélectionnée.';
+  $('recap').style.display=k==='login'?'none':'grid';
+  $('recap').innerHTML='<span><b>Site</b> · '+(state.url||'à renseigner')+'</span><span><b>Format</b> · '+state.format+'</span><span><b>Ton</b> · '+state.ton+' · <b>Voix</b> · '+state.voix+' · '+state.duree+' s</span>'+(k!=='studio'&&k!=='login'?'<span><b>Formule</b> · '+k+'</span>':'');
+  $('ms').textContent='';su.classList.add('open');setTimeout(()=>$('em').focus(),50)}));
+$('fs').addEventListener('submit',e=>{e.preventDefault();const v=$('em').value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('ms').textContent='Entrez une adresse email valide.';$('em').focus();return}
+  $('ms').style.color='var(--accent)';$('ms').textContent='Merci ! Les inscriptions ouvrent dans quelques jours : revenez très bientôt.'});
+$('gsign').addEventListener('click',()=>{$('ms').style.color='var(--accent)';$('ms').textContent='La connexion Google arrive avec l’ouverture des inscriptions.'});
+
+// tarifs mensuel / annuel
+document.querySelectorAll('[data-bill]').forEach(b=>b.addEventListener('click',()=>{const y=b.dataset.bill==='y';
+  document.querySelectorAll('[data-bill]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.price').forEach(p=>p.innerHTML=(y?p.dataset.y:p.dataset.m)+' € <small>/ mois'+(y?', facturé à l’année':'')+'</small>')}));
+
+// fermer les fenêtres
+function closeAll(){const mv=$('mv');mv.pause();mv.removeAttribute('src');mv.load();document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',closeAll));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeAll()}));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 }
 </script>
 </body>
