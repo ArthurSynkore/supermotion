@@ -14,11 +14,11 @@ IDEA: une colonne vertébrale blanche et calme au centre ; de chaque côté, deu
 qui défilent en sens opposés, en miroir. La colonne extérieure est coupée par le bord de l'écran.
 COLOUR and TYPE: blanc, encre, un gris doux ; Geist uniquement.
 */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#6b6b6b;--soft:#f2f2ef;--line:#e7e7e4;
+:root{color-scheme:light;--bg:#fff8dc;--ink:#16140f;--mute:#6e6750;--soft:#f6ecc4;--line:#eadfb4;--accent:#3d4fd6;--accent-hover:#3141c2;
   --spine:clamp(400px,36vw,600px);--side:calc((100vw - var(--spine)) / 2);--col:calc(var(--side) / 1.55);--gap:14px}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{margin:0;background:linear-gradient(180deg,#fffbea 0%,#fff2c2 38%,#fff6d6 70%,#ffefb8 100%) var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 h1{margin:0;font-weight:600;letter-spacing:-.04em;line-height:1;font-size:clamp(40px,4.4vw,68px);text-wrap:balance}
 p{margin:0}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -42,19 +42,19 @@ p{margin:0}
 .tile:hover b,.tile:focus-visible b{opacity:1;transform:none}
 
 /* ---------- colonne vertébrale ---------- */
-.spine{position:relative;z-index:1;height:100%;overflow-y:auto;scrollbar-width:none;background:var(--bg);
+.spine{position:relative;z-index:1;height:100%;overflow-y:auto;scrollbar-width:none;
   display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px clamp(24px,3vw,44px)}
 .spine::-webkit-scrollbar{display:none}
-.logo{font-weight:600;letter-spacing:.02em;font-size:14px}
+.logo{color:var(--accent);font-weight:600;letter-spacing:.02em;font-size:14px}
 .core{margin:auto 0;padding:48px 0;width:100%}
 .sub{margin:22px auto 0;max-width:26em;font-size:clamp(16px,1.15vw,18px);color:var(--mute);text-wrap:balance}
-form{margin:32px auto 0;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18);transition:box-shadow .2s,border-color .2s}
-form:focus-within{border-color:#cfcfcb;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -14px rgba(0,0,0,.24)}
+form{margin:32px auto 0;display:flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;background:#fffdf5;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18);transition:box-shadow .2s,border-color .2s}
+form:focus-within{border-color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -14px rgba(0,0,0,.24)}
 form input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;padding:0 16px;min-height:46px;color:var(--ink)}
 form input:focus{outline:none}
 form input::placeholder{color:#a3a3a0}
-.btn{border:0;border-radius:999px;background:var(--ink);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 20px;min-height:46px;cursor:pointer;white-space:nowrap}
-.btn:hover{background:#000}
+.btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:15px;font-weight:500;padding:0 20px;min-height:46px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--accent-hover)}
 .msg{min-height:22px;margin-top:12px;font-size:14px;color:var(--mute)}
 .count{margin-top:28px;display:flex;justify-content:center;gap:28px;font-size:14px;color:var(--mute)}
 .count span strong{display:block;color:var(--ink);font-size:22px;font-weight:600;letter-spacing:-.02em}
@@ -119,7 +119,7 @@ form input::placeholder{color:#a3a3a0}
 {
 // Ajouter une vidéo = une ligne : [marque, fichier dans v/ sans extension]
 // v/<fichier>.mp4 = vidéo complète (avec le son), v/<fichier>-p.mp4 = aperçu léger muet, v/<fichier>.jpg = affiche
-const LIB=[["Strava","strava-v5"],["Strava","strava-v4"],["Filigran","filigran-v3"],["Maekn","maekn-v1"],["Filigran","filigran-v2"],["Dailyfy","dailyfy-v2"],["Filigran","filigran-v1"],["Lovable","lovable-v3"],["Wispr Flow","wispr-flow-v3"],["Wispr Flow","wispr-flow-v2"],["ChatGPT","chatgpt-v5"],["Yauda","yauda-v4"],["Yauda","yauda-v3"],["Corma","corma-v3"],["Knockk","knockk-v3"],["Joko","joko-v1"],["Knockk","knockk-v2"],["Yauda","yauda-v2"],["Leedpulse","leedpulse-v1"],["Anybuddy","anybuddy-v3"],["Knockk","knockk-v1"],["Corma","corma-v2"],["Yauda","yauda-v2b"],["Dialog","dialog-v1"],["Corma","corma-v1"],["Claude","claude-v11"],["Telegram","telegram-v1"],["Claude","claude-v10"],["CapCut","capcut-v1"],["Wispr Flow","wispr-flow-v1"],["Strava","strava-v3"],["Salesforce","salesforce-v1"],["Atlassian","atlassian-v1"],["Deblock","deblock-v1"],["Anybuddy","anybuddy-v2"],["Dailyfy","dailyfy-v1"],["Toasty","toasty-v1"],["Yauda","yauda-v1"],["Shopify","shopify-v1"],["Anybuddy","anybuddy-v1"],["Lovable","lovable-v3b"],["Lovable","lovable-v2"],["Visifoot","visifoot-v1"],["Hostinger","hostinger-v1"],["Lovable","lovable-v1"],["Fresheo","fresheo-v2"],["Belorder","belorder-v3"],["Flunter","flunter-v2"],["Qonto","qonto-v2"],["Qonto","qonto-v1"],["Flunter","flunter-v1"],["Docform","docform-v2"],["Crisp","crisp-v2"],["Docform","docform-v1"],["Orizons","orizons-v1"],["Crisp","crisp-v1"],["Calendly","calendly"],["n8n","n8n"],["Revolut","revolut"],["Shopify","shopify"]];
+const LIB=[["Strava","strava-v5"],["Strava","strava-v4"],["Filigran","filigran-v3"],["Maekn","maekn-v1"],["Filigran","filigran-v2"],["Dailyfy","dailyfy-v2"],["Filigran","filigran-v1"],["Lovable","lovable-v3"],["Wispr Flow","wispr-flow-v3"],["Wispr Flow","wispr-flow-v2"],["ChatGPT","chatgpt-v5"],["Yauda","yauda-v4"],["Yauda","yauda-v3"],["Corma","corma-v3"],["Knockk","knockk-v3"],["Joko","joko-v1"],["Knockk","knockk-v2"],["Yauda","yauda-v2"],["Leedpulse","leedpulse-v1"],["Anybuddy","anybuddy-v3"],["Knockk","knockk-v1"],["Corma","corma-v2"],["Yauda","yauda-v2b"],["Dialog","dialog-v1"],["Corma","corma-v1"],["Claude","claude-v11"],["Telegram","telegram-v1"],["Claude","claude-v10"],["CapCut","capcut-v1"],["Wispr Flow","wispr-flow-v1"],["Strava","strava-v3"],["Salesforce","salesforce-v1"],["Atlassian","atlassian-v1"],["Deblock","deblock-v1"],["Anybuddy","anybuddy-v2"],["Dailyfy","dailyfy-v1"],["Toasty","toasty-v1"],["Yauda","yauda-v1"],["Shopify","shopify-v1"],["Anybuddy","anybuddy-v1"],["Lovable","lovable-v3b"],["Lovable","lovable-v2"],["Visifoot","visifoot-v1"],["Hostinger","hostinger-v1"],["Lovable","lovable-v1"],["Fresheo","fresheo-v2"],["Belorder","belorder-v3"],["Flunter","flunter-v2"],["Qonto","qonto-v2"],["Qonto","qonto-v1"],["Flunter","flunter-v1"],["Docform","docform-v2"],["Crisp","crisp-v2"],["Docform","docform-v1"],["Orizons","orizons-v1"],["Crisp","crisp-v1"],["Calendly","calendly"],["n8n","n8n"],["Revolut","revolut"],["Shopify","shopify"],["Stripe","stripe"],["Strava","strava"],["Dashdoc","dashdoc"],["Batch","batch"],["Notion","notion"],["Insyder","insyder"],["NordVPN","nordvpn"],["Airtable","airtable"],["Nomadia","nomadia"],["Nelved","nelved"]];
 
 document.getElementById('nv').textContent=LIB.length;
 document.getElementById('nb').textContent=new Set(LIB.map(x=>x[0].toLowerCase())).size;
@@ -134,6 +134,10 @@ const fill=(el,items,speed)=>{const h=items.map(x=>tile(x,-1)).join('');el.inner
 
 // 4 colonnes : extérieure gauche, intérieure gauche, intérieure droite, extérieure droite
 const cols=[[],[],[],[]];list.forEach((x,i)=>cols[[1,2,0,3][i%4]].push(x));
+// dans chaque colonne, jamais deux fois la même marque l'une sous l'autre (boucle comprise)
+const same=(c,i)=>c[i][0]===c[(i+c.length-1)%c.length][0]||c[i][0]===c[(i+1)%c.length][0];
+for(let pass=0;pass<4;pass++)cols.forEach((c,a)=>c.forEach((_,i)=>{if(!same(c,i))return;
+  for(const d of cols)for(let j=0;j<d.length;j++){[c[i],d[j]]=[d[j],c[i]];if(!same(c,i)&&!same(d,j))return;[c[i],d[j]]=[d[j],c[i]]}}));
 const speeds=[5.2,6.4,6.4,5.2]; // en miroir : les intérieures plus calmes
 cols.forEach((c,i)=>fill(document.getElementById('c'+i),c,speeds[i]));
 // mobile : deux rangées
